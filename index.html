@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindHack Clarity Check™ — Decode Pola Dirimu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04070E;--bg2:#080E1A;--bg3:#0D1525;--bg4:#111D30;
+  --text:#EEF2FF;--muted:#7A90B8;--dim:#2E3F5C;--faint:#1A2540;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --bara:#FB923C;--bara-bg:rgba(251,146,60,0.08);--bara-bd:rgba(251,146,60,0.25);
+  --tumbuh:#4ADE80;--tumbuh-bg:rgba(74,222,128,0.08);--tumbuh-bd:rgba(74,222,128,0.25);
+  --baja:#94A3B8;--baja-bg:rgba(148,163,184,0.08);--baja-bd:rgba(148,163,184,0.25);
+  --bumi:#F59E0B;--bumi-bg:rgba(245,158,11,0.08);--bumi-bd:rgba(245,158,11,0.25);
+  --arus:#38BDF8;--arus-bg:rgba(56,189,248,0.08);--arus-bd:rgba(56,189,248,0.25);
+  --gold:#C9A84C;--accent:#4ADE80;
+  --r:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+/* ── PROGRESS BAR ── */
+.pbar{position:fixed;top:0;left:0;right:0;height:2px;background:rgba(255,255,255,0.03);z-index:999;}
+.pbar-fill{height:100%;background:linear-gradient(90deg,var(--tumbuh),var(--arus));transition:width .5s ease;border-radius:0 2px 2px 0;}
+
+/* ── LOGO ── */
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:32px;}
+.logo-mark{width:34px;height:34px;background:linear-gradient(135deg,#0d2010,#4ADE80);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:#fff;letter-spacing:-.5px;}
+.logo-name{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.3px;}
+.logo-badge{font-size:9px;color:var(--tumbuh);background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);border-radius:20px;padding:2px 8px;margin-left:4px;letter-spacing:.5px;}
+
+/* ── SCREENS ── */
+.screen{display:none;max-width:480px;margin:0 auto;padding:28px 20px 72px;}
+.screen.active{display:block;}
+
+/* ── INTRO ── */
+.intro-hero{padding:8px 0 28px;text-align:center;}
+.intro-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--tumbuh);margin-bottom:18px;display:block;}
+.intro-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;line-height:1.15;margin-bottom:14px;letter-spacing:-.3px;}
+.intro-title em{color:var(--tumbuh);font-style:italic;}
+.intro-subtitle{font-size:14.5px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+.intro-pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px;}
+.pill{background:var(--faint);border:1px solid var(--border2);border-radius:20px;padding:6px 14px;font-size:12px;color:var(--muted);}
+.intro-divider{border:none;border-top:1px solid var(--border);margin:0 0 28px;}
+
+/* ── FORM ── */
+.form-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:20px 18px;margin-bottom:14px;}
+.fcard-title{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:600;margin-bottom:16px;}
+.frow{margin-bottom:13px;}
+.frow:last-child{margin-bottom:0;}
+.frow label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;letter-spacing:.2px;}
+.frow input,.frow select{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;padding:11px 14px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none;-webkit-appearance:none;transition:border-color .2s;}
+.frow input:focus,.frow select:focus{border-color:var(--tumbuh);}
+.frow select option{background:var(--bg3);}
+.frow-2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+
+/* ── BUTTONS ── */
+.btn{width:100%;border:none;border-radius:13px;padding:15px;font-size:14.5px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;letter-spacing:.1px;}
+.btn-main{background:var(--tumbuh);color:#04070E;}
+.btn-main:hover{opacity:.9;transform:translateY(-1px);}
+.btn-ghost{background:transparent;border:1.5px solid var(--border2);color:var(--muted);margin-top:10px;}
+.btn-ghost:hover{border-color:var(--tumbuh);color:var(--tumbuh);}
+.btn-wa{background:#128C7E;color:#fff;}
+.btn-wa:hover{background:#0e7a6d;}
+.btn-blueprint{background:linear-gradient(135deg,rgba(201,168,76,0.15),rgba(201,168,76,0.05));border:1.5px solid rgba(201,168,76,0.4);color:var(--gold);}
+.btn-blueprint:hover{background:linear-gradient(135deg,rgba(201,168,76,0.25),rgba(201,168,76,0.1));transform:translateY(-1px);}
+.btn-share{background:rgba(74,222,128,0.08);border:1.5px solid rgba(74,222,128,0.3);color:var(--tumbuh);}
+.btn-share:hover{background:rgba(74,222,128,0.14);}
+.btn-pdf{background:var(--faint);border:1.5px solid var(--border2);color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px;font-size:13px;font-weight:600;cursor:pointer;width:100%;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-pdf:hover{border-color:var(--gold);color:var(--gold);}
+
+/* ── QUIZ ── */
+.q-meta{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;}
+.q-num-wrap{line-height:1;}
+.q-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;color:var(--tumbuh);line-height:1;}
+.q-of{font-size:11px;color:var(--dim);margin-top:3px;}
+.q-dots{display:flex;gap:5px;flex-wrap:wrap;max-width:180px;justify-content:flex-end;padding-top:8px;}
+.q-dot{width:7px;height:7px;border-radius:50%;background:var(--faint);border:1px solid var(--border2);transition:all .3s;}
+.q-dot.done{background:var(--tumbuh);border-color:var(--tumbuh);}
+.q-dot.current{background:var(--tumbuh);border-color:var(--tumbuh);opacity:.5;transform:scale(1.25);}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;line-height:1.5;margin-bottom:6px;}
+.q-hint{font-size:12.5px;color:var(--muted);margin-bottom:22px;line-height:1.65;font-style:italic;}
+.opts{display:flex;flex-direction:column;gap:9px;margin-bottom:26px;}
+.opt{background:var(--bg2);border:1.5px solid var(--border);border-radius:13px;padding:14px 16px;cursor:pointer;transition:all .22s;display:flex;align-items:flex-start;gap:12px;}
+.opt:hover{border-color:rgba(74,222,128,0.25);background:var(--bg3);}
+.opt.sel{border-color:var(--tumbuh);background:rgba(74,222,128,0.06);}
+.opt-letter{width:26px;height:26px;border-radius:50%;background:var(--faint);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:var(--muted);flex-shrink:0;transition:all .2s;margin-top:1px;}
+.opt.sel .opt-letter{background:var(--tumbuh);color:#04070E;border-color:var(--tumbuh);}
+.opt-text{font-size:13.5px;line-height:1.65;padding-top:2px;}
+.q-nav{display:flex;gap:10px;}
+.btn-prev{width:48px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:11px;padding:12px;cursor:pointer;color:var(--muted);font-size:15px;transition:all .2s;flex-shrink:0;}
+.btn-prev:hover:not(:disabled){border-color:var(--tumbuh);color:var(--tumbuh);}
+.btn-prev:disabled{opacity:.3;cursor:not-allowed;}
+.btn-next{flex:1;background:var(--bg2);border:1.5px solid var(--tumbuh);border-radius:11px;padding:13px;font-size:14px;font-weight:600;color:var(--tumbuh);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-next:hover:not(:disabled){background:rgba(74,222,128,0.07);}
+.btn-next:disabled{border-color:var(--border);color:var(--dim);cursor:not-allowed;}
+
+/* ── LOADING ── */
+.loading-wrap{text-align:center;padding:60px 0 40px;}
+.loading-icon{font-size:52px;display:block;margin-bottom:20px;animation:breathe 2.5s ease-in-out infinite;}
+@keyframes breathe{0%,100%{transform:scale(1)opacity:1;}50%{transform:scale(1.08);opacity:.85;}}
+.loading-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;margin-bottom:8px;}
+.loading-sub{font-size:13px;color:var(--muted);margin-bottom:28px;}
+.loading-track{height:2px;background:rgba(255,255,255,0.05);border-radius:2px;margin:0 0 28px;overflow:hidden;}
+.loading-track-fill{height:100%;background:linear-gradient(90deg,var(--tumbuh),var(--arus));border-radius:2px;width:0;transition:width .5s ease;}
+.l-steps{display:flex;flex-direction:column;gap:11px;text-align:left;}
+.l-step{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--dim);transition:all .4s;}
+.l-step.active{color:var(--text);}
+.l-step.done{color:var(--muted);}
+.l-step-dot{width:7px;height:7px;border-radius:50%;background:var(--faint);flex-shrink:0;transition:all .3s;}
+.l-step.active .l-step-dot{background:var(--tumbuh);animation:blink .9s infinite;}
+.l-step.done .l-step-dot{background:var(--tumbuh);}
+@keyframes blink{0%,100%{opacity:.3;}50%{opacity:1;}}
+
+/* ── RESULT PAGES ── */
+.rpage{display:none;}
+.rpage.active{display:block;}
+
+/* Page indicator */
+.page-ind{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.page-ind-dots{display:flex;gap:6px;}
+.page-ind-dot{width:6px;height:6px;border-radius:50%;background:var(--faint);border:1px solid var(--border2);transition:all .3s;}
+.page-ind-dot.active{background:var(--tumbuh);border-color:var(--tumbuh);width:18px;border-radius:3px;}
+.page-ind-dot.done{background:var(--dim);}
+.page-ind-num{font-size:11px;color:var(--dim);font-family:'DM Mono',monospace;}
+
+/* ── PAGE 1: WELCOME ── */
+.welcome-wrap{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:20px 0;}
+.welcome-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:20px;display:block;}
+.welcome-emoji{font-size:56px;display:block;margin-bottom:20px;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+.welcome-name{font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--muted);margin-bottom:6px;letter-spacing:.5px;}
+.welcome-tipe{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;line-height:1.05;margin-bottom:20px;}
+.welcome-quote{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;line-height:1.7;color:var(--muted);border-left:2px solid;padding-left:16px;margin-bottom:28px;}
+.welcome-kode{font-family:'DM Mono',monospace;font-size:11px;color:var(--dim);background:var(--faint);border:1px solid var(--border);border-radius:8px;padding:6px 12px;display:inline-block;margin-bottom:32px;letter-spacing:.5px;}
+.welcome-btn-row{display:flex;flex-direction:column;gap:10px;}
+
+/* ── PAGE 2: IDENTITY ── */
+.page-title{font-family:'Cormorant Garamond',serif;font-size:13px;text-transform:uppercase;letter-spacing:2.5px;color:var(--muted);margin-bottom:8px;}
+.page-heading{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;line-height:1.2;margin-bottom:6px;}
+.page-sub{font-size:14px;color:var(--muted);line-height:1.75;margin-bottom:24px;}
+
+.identity-card{border-radius:var(--r);padding:24px 20px;margin-bottom:14px;position:relative;overflow:hidden;}
+.identity-card::after{content:'';position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;opacity:.06;background:radial-gradient(circle,currentColor,transparent);}
+.id-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:8px;position:relative;z-index:1;}
+.id-tipe{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;margin-bottom:10px;position:relative;z-index:1;}
+.id-summary{font-size:13.5px;color:var(--muted);line-height:1.75;position:relative;z-index:1;}
+
+.score-card{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.sc-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:14px;font-weight:600;}
+.sc-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.sc-row:last-child{margin-bottom:0;}
+.sc-name{width:90px;font-size:12px;font-weight:600;}
+.sc-track{flex:1;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.sc-fill{height:100%;border-radius:3px;transition:width 1.4s ease;}
+.sc-pct{width:34px;font-size:12px;font-weight:700;text-align:right;}
+
+.keyword-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+.kword{background:var(--faint);border:1px solid var(--border2);border-radius:20px;padding:5px 13px;font-size:12px;color:var(--muted);}
+
+/* ── PAGE 3: CONFUSION ── */
+.confusion-hero{border-radius:var(--r);padding:24px 20px;margin-bottom:14px;}
+.ch-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;font-weight:600;}
+.ch-not{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;line-height:1.4;margin-bottom:16px;}
+.ch-list{list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:18px;}
+.ch-list li{font-size:13.5px;color:var(--text);padding-left:18px;position:relative;line-height:1.65;}
+.ch-list li::before{content:'→';position:absolute;left:0;font-size:12px;color:var(--arus);}
+
+.trigger-card{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.tc-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--arus);margin-bottom:12px;font-weight:600;}
+.tc-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.tc-list li{font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.6;}
+.tc-list li::before{content:'·';position:absolute;left:0;color:var(--arus);font-weight:900;}
+
+.dark-mirror{border-radius:var(--r);padding:22px 20px;margin-bottom:14px;}
+.dm-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--arus);margin-bottom:10px;font-weight:600;}
+.dm-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;line-height:1.75;color:var(--text);}
+
+/* ── PAGE 4: STRENGTH ── */
+.strength-grid{display:flex;flex-direction:column;gap:11px;margin-bottom:14px;}
+.strength-item{background:var(--bg2);border:1px solid var(--border2);border-radius:13px;padding:16px 18px;display:flex;align-items:flex-start;gap:12px;}
+.strength-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.strength-text{font-size:13.5px;color:var(--text);line-height:1.65;}
+
+.blindspot-card{background:rgba(251,146,60,0.04);border:1px solid rgba(251,146,60,0.2);border-radius:var(--r);padding:20px 18px;margin-bottom:14px;}
+.bs-title{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--bara);margin-bottom:12px;font-weight:600;}
+.bs-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+.bs-list li{font-size:13.5px;color:var(--muted);padding-left:16px;position:relative;line-height:1.6;}
+.bs-list li::before{content:'·';position:absolute;left:0;color:var(--bara);}
+.bs-note{font-size:12px;color:var(--dim);font-style:italic;border-top:1px solid rgba(251,146,60,0.15);padding-top:10px;margin-top:4px;line-height:1.65;}
+
+/* ── PAGE 5: GROWTH ── */
+.growth-hero{border-radius:var(--r);padding:22px 20px;margin-bottom:14px;}
+.gh-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:8px;}
+.gh-desc{font-size:14px;line-height:1.75;color:var(--text);}
+.gpill-row{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0;}
+.gpill{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:5px 13px;font-size:12.5px;color:var(--gold);}
+
+.belajar-card{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:16px 18px;margin-bottom:14px;}
+.blj-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:10px;font-weight:600;}
+.btag-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.btag{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--tumbuh);}
+.blj-desc{font-size:13.5px;color:var(--muted);line-height:1.7;}
+
+.bonus-goldar{border-radius:12px;padding:14px 16px;margin-bottom:14px;border:1px solid;}
+
+/* ── PAGE 6: REFLECTION ── */
+.reflection-intro{font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--muted);line-height:1.75;margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:24px;}
+.rf-list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.rf-item{background:var(--bg2);border:1px solid var(--border2);border-radius:13px;padding:18px 18px;}
+.rf-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);margin-bottom:8px;}
+.rf-q{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;line-height:1.5;color:var(--text);}
+.reflection-note{font-size:12.5px;color:var(--dim);text-align:center;line-height:1.7;border-top:1px solid var(--border);padding-top:16px;margin-bottom:24px;}
+
+/* ── PAGE 7: UPGRADE ── */
+.upgrade-hook{background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(201,168,76,0.02));border:1px solid rgba(201,168,76,0.2);border-radius:var(--r);padding:24px 20px;margin-bottom:14px;text-align:center;}
+.uh-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold);margin-bottom:12px;display:block;}
+.uh-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;line-height:1.25;margin-bottom:10px;}
+.uh-sub{font-size:13.5px;color:var(--muted);line-height:1.75;}
+
+.feature-list{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.feat-item{background:var(--bg2);border:1px solid var(--border2);border-radius:13px;padding:15px 17px;display:flex;align-items:flex-start;gap:13px;}
+.feat-check{width:22px;height:22px;background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--gold);flex-shrink:0;margin-top:1px;}
+.feat-content{}
+.feat-name{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px;}
+.feat-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+.price-note{text-align:center;margin-bottom:14px;}
+.price-free{font-size:11px;color:var(--dim);margin-bottom:4px;}
+.price-normal{font-size:13px;color:var(--muted);margin-bottom:2px;}
+.price-strike{text-decoration:line-through;color:var(--dim);}
+.price-cta-note{font-size:12px;color:var(--dim);margin-top:8px;line-height:1.6;}
+
+.upgrade-btns{display:flex;flex-direction:column;gap:10px;margin-bottom:14px;}
+.share-btn-row{display:flex;gap:10px;margin-bottom:8px;}
+.share-btn-row .btn-share,.share-btn-row .btn-pdf{flex:1;}
+.restart-link{text-align:center;font-size:13px;color:var(--dim);cursor:pointer;padding:10px;transition:color .2s;}
+.restart-link:hover{color:var(--muted);}
+
+/* ── SHARE CARD OVERLAY ── */
+.share-overlay{display:none;position:fixed;inset:0;background:rgba(4,7,14,0.92);z-index:1000;align-items:center;justify-content:center;padding:20px;}
+.share-overlay.active{display:flex;}
+.share-inner{max-width:360px;width:100%;background:var(--bg2);border-radius:22px;overflow:hidden;border:1px solid var(--border2);}
+.share-card-display{padding:32px 28px 28px;text-align:center;background:var(--bg);}
+.sc-brand{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:20px;display:block;}
+.sc-emoji-big{font-size:52px;display:block;margin-bottom:14px;}
+.sc-tipe-label{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;margin-bottom:6px;}
+.sc-tipe-name{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;margin-bottom:14px;}
+.sc-quote-share{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;line-height:1.7;margin-bottom:16px;color:var(--muted);}
+.sc-kode-small{font-family:'DM Mono',monospace;font-size:10px;color:var(--dim);}
+.sc-divider{height:1px;background:var(--border);margin:0;}
+.share-actions{padding:16px 20px;display:flex;flex-direction:column;gap:9px;}
+.share-hint{font-size:12px;color:var(--dim);text-align:center;line-height:1.6;margin-bottom:4px;}
+.btn-close-share{background:transparent;border:1px solid var(--border2);border-radius:10px;padding:11px;font-size:13px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-close-share:hover{border-color:var(--tumbuh);color:var(--tumbuh);}
+.btn-copy-share{background:var(--tumbuh);border:none;border-radius:10px;padding:12px;font-size:13px;font-weight:600;color:#04070E;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.btn-copy-share:hover{opacity:.9;}
+
+/* ── DISCLAIMER ── */
+.disclaimer{font-size:11.5px;color:var(--dim);line-height:1.7;text-align:center;border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px;}
+
+/* ── NEXT BTN ── */
+.result-nav{display:flex;gap:10px;margin-top:28px;}
+.btn-back-r{width:46px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:11px;padding:11px;cursor:pointer;color:var(--muted);font-size:15px;transition:all .2s;flex-shrink:0;}
+.btn-back-r:hover{border-color:var(--tumbuh);color:var(--tumbuh);}
+.btn-next-r{flex:1;background:var(--bg2);border:1.5px solid var(--tumbuh);border-radius:11px;padding:13px;font-size:14px;font-weight:600;color:var(--tumbuh);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.btn-next-r:hover{background:rgba(74,222,128,0.07);}
+.btn-next-r:disabled{border-color:var(--border);color:var(--dim);cursor:not-allowed;}
+
+@media(max-width:420px){
+  .intro-title{font-size:30px;}
+  .welcome-tipe{font-size:40px;}
+  .frow-2{grid-template-columns:1fr;}
+  .share-btn-row{flex-direction:column;}
+}
+
+/* ── PAGE 7 STYLES ── */
+.up7-headline{text-align:center;padding:8px 0 28px;}
+.up7-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:14px;display:block;}
+.up7-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:700;line-height:1.15;margin-bottom:12px;letter-spacing:-.3px;}
+.up7-sub{font-size:14px;color:var(--muted);line-height:1.8;}
+.up7-sub em{color:var(--text);font-style:normal;}
+
+.up7-edu{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:20px 18px;margin-bottom:14px;}
+.up7-edu-title{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;line-height:1.4;margin-bottom:12px;}
+.up7-edu-body{font-size:13.5px;color:var(--muted);line-height:1.75;margin-bottom:14px;}
+.up7-edu-body strong{color:var(--tumbuh);}
+.up7-edu-list{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;padding-left:2px;}
+.up7-edu-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--muted);line-height:1.65;}
+.up7-edu-item em{color:var(--text);font-style:normal;}
+.up7-edu-icon{color:var(--arus);font-size:11px;margin-top:3px;flex-shrink:0;}
+.up7-edu-note{font-size:12.5px;color:var(--dim);font-style:italic;border-top:1px solid var(--border);padding-top:12px;line-height:1.7;}
+
+.up7-divider{text-align:center;margin:22px 0;position:relative;}
+.up7-divider::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);}
+.up7-divider span{background:var(--bg);padding:0 14px;font-size:11px;color:var(--dim);position:relative;z-index:1;letter-spacing:.5px;}
+
+/* CARD BASE */
+.up7-card{border-radius:var(--r);padding:22px 18px;margin-bottom:14px;position:relative;}
+.up7-card-base{background:var(--bg2);border:1px solid var(--border2);}
+.up7-card-plus{background:linear-gradient(160deg,rgba(201,168,76,0.07),rgba(201,168,76,0.02));border:1.5px solid rgba(201,168,76,0.35);}
+
+.up7-plus-label{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#04070E;font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;border-radius:20px;padding:4px 14px;white-space:nowrap;}
+
+.up7-card-header{margin-bottom:18px;}
+.up7-card-badge{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:var(--tumbuh);font-weight:700;margin-bottom:8px;}
+.up7-badge-gold{color:var(--gold);}
+.up7-card-name{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;line-height:1.2;margin-bottom:8px;}
+.up7-card-goal{font-size:13px;color:var(--muted);font-style:italic;line-height:1.65;margin-bottom:14px;padding:10px 14px;background:rgba(255,255,255,0.03);border-radius:10px;border-left:2px solid var(--border2);}
+.up7-card-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.up7-price-main{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;color:var(--text);}
+.up7-price-gold{color:var(--gold);}
+.up7-price-sub{font-size:11.5px;color:var(--dim);line-height:1.5;}
+
+.up7-includes-label{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);font-weight:700;margin-bottom:12px;padding:8px 12px;background:rgba(201,168,76,0.07);border-radius:8px;}
+
+.up7-feat-list{display:flex;flex-direction:column;gap:11px;margin-bottom:18px;}
+.up7-feat-item{display:flex;align-items:flex-start;gap:12px;}
+.up7-feat-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.up7-dot-green{background:var(--tumbuh);}
+.up7-dot-gold{background:var(--gold);}
+.up7-feat-name{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.up7-name-gold{color:var(--gold);}
+.up7-feat-desc{font-size:12px;color:var(--muted);line-height:1.6;}
+
+.up7-btn{width:100%;border:none;border-radius:13px;padding:15px;font-size:14px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;letter-spacing:.1px;transition:all .2s;}
+.up7-btn-base{background:rgba(74,222,128,0.1);border:1.5px solid rgba(74,222,128,0.4);color:var(--tumbuh);}
+.up7-btn-base:hover{background:rgba(74,222,128,0.16);transform:translateY(-1px);}
+.up7-btn-plus{background:linear-gradient(135deg,rgba(201,168,76,0.2),rgba(201,168,76,0.08));border:1.5px solid rgba(201,168,76,0.5);color:var(--gold);}
+.up7-btn-plus:hover{background:linear-gradient(135deg,rgba(201,168,76,0.28),rgba(201,168,76,0.12));transform:translateY(-1px);}
+
+.up7-compare{background:var(--faint);border:1px solid var(--border);border-radius:14px;padding:18px 16px;margin-top:6px;}
+.up7-compare-title{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin-bottom:14px;font-weight:600;}
+.up7-compare-row{display:flex;align-items:flex-start;gap:10px;}
+.up7-compare-col{flex:1;}
+.up7-col-name{font-size:11.5px;font-weight:700;margin-bottom:6px;}
+.up7-col-base .up7-col-name{color:var(--tumbuh);}
+.up7-col-plus .up7-col-name{color:var(--gold);}
+.up7-col-desc{font-size:12px;color:var(--muted);line-height:1.65;}
+.up7-col-desc strong{color:var(--text);}
+.up7-compare-vs{font-size:10px;color:var(--dim);padding-top:22px;flex-shrink:0;}
+</style>
+</head>
+<body>
+<div class="pbar"><div class="pbar-fill" id="pbarFill" style="width:0%"></div></div>
+
+<!-- ══════════════════════════════════════
+     SHARE CARD OVERLAY
+══════════════════════════════════════ -->
+<div class="share-overlay" id="shareOverlay">
+  <div class="share-inner">
+    <div class="share-card-display" id="shareCardDisplay">
+      <span class="sc-brand">MindHack Clarity Check™</span>
+      <span class="sc-emoji-big" id="scEmoji"></span>
+      <div class="sc-tipe-label" id="scTipeLabel" style="color:var(--muted)">Karakter Dominan</div>
+      <div class="sc-tipe-name" id="scTipeName"></div>
+      <div class="sc-quote-share" id="scQuoteShare"></div>
+      <div class="sc-kode-small" id="scKodeSmall"></div>
+    </div>
+    <div class="sc-divider"></div>
+    <div class="share-actions">
+      <div class="share-hint">Screenshot halaman ini lalu bagikan ke IG Story atau WhatsApp kamu ✨</div>
+      <button class="btn-copy-share" onclick="copyShareText()">📋 Copy teks untuk di-share</button>
+      <button class="btn-close-share" onclick="closeShare()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S1 — INTRO + FORM
+══════════════════════════════════════ -->
+<div class="screen active" id="sIntro">
+  <div class="logo">
+    <div class="logo-mark">MH</div>
+    <div class="logo-name">MindHack</div>
+    <span class="logo-badge">Clarity Check™</span>
+  </div>
+
+  <div class="intro-hero">
+    <span class="intro-eyebrow">Bukan tes kepribadian</span>
+    <div class="intro-title">Decode pola dirimu.<br>Temukan <em>clarity</em>-mu.</div>
+    <div class="intro-subtitle">Banyak orang bukan kekurangan ilmu.<br>Mereka kekurangan kejelasan tentang diri sendiri.</div>
+    <div class="intro-pills">
+      <span class="pill">⏱ 3–5 menit</span>
+      <span class="pill">🆓 Gratis</span>
+      <span class="pill">🧠 15 pertanyaan</span>
+      <span class="pill">📱 Mobile friendly</span>
+    </div>
+  </div>
+
+  <hr class="intro-divider">
+
+  <div class="form-card">
+    <div class="fcard-title">Data Diri</div>
+    <div class="frow">
+      <label>Nama Panggilan *</label>
+      <input type="text" id="fNama" placeholder="contoh: Aditya">
+    </div>
+    <div class="frow">
+      <label>Profesi / Peran Utama</label>
+      <select id="fProfesi">
+        <option value="">Pilih yang paling mendekati</option>
+        <option value="pelajar">Pelajar / Mahasiswa</option>
+        <option value="guru">Guru / Pendidik</option>
+        <option value="founder">Entrepreneur / Founder</option>
+        <option value="ibu">Ibu Rumah Tangga</option>
+        <option value="profesional">Profesional / Karyawan</option>
+        <option value="kreator">Kreator / Konten</option>
+        <option value="lainnya">Lainnya</option>
+      </select>
+    </div>
+    <div class="frow-2">
+      <div class="frow" style="margin:0">
+        <label>Tanggal Lahir</label>
+        <input type="date" id="fTgl">
+      </div>
+      <div class="frow" style="margin:0">
+        <label>Golongan Darah</label>
+        <select id="fGoldar">
+          <option value="">Pilih</option>
+          <option>O</option><option>A</option><option>B</option><option>AB</option>
+          <option value="?">Tidak tahu</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn btn-main" onclick="mulaiQuiz()">Mulai Clarity Check →</button>
+  <div class="disclaimer" style="margin-top:16px">Bukan tes IQ. Bukan diagnosis psikologis. Ini adalah alat refleksi berbasis pola jawaban — gunakan sebagai cermin, bukan label permanen.</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S2 — QUIZ
+══════════════════════════════════════ -->
+<div class="screen" id="sQuiz">
+  <div class="logo">
+    <div class="logo-mark">MH</div>
+    <div class="logo-name">MindHack</div>
+    <span class="logo-badge">Clarity Check™</span>
+  </div>
+  <div class="q-meta">
+    <div class="q-num-wrap">
+      <div class="q-num" id="qNum">01</div>
+      <div class="q-of">dari 15 pertanyaan</div>
+    </div>
+    <div class="q-dots" id="qDots"></div>
+  </div>
+  <div class="q-text" id="qText"></div>
+  <div class="q-hint" id="qHint"></div>
+  <div class="opts" id="qOpts"></div>
+  <div class="q-nav">
+    <button class="btn-prev" id="btnPrev" onclick="prevQ()" disabled>←</button>
+    <button class="btn-next" id="btnNext" onclick="nextQ()" disabled>Lanjut →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S3 — LOADING
+══════════════════════════════════════ -->
+<div class="screen" id="sLoading">
+  <div class="loading-wrap">
+    <span class="loading-icon" id="loadIcon">🌱</span>
+    <div class="loading-title">Membaca polamu...</div>
+    <div class="loading-sub">Sebentar. Ini bukan proses yang terburu-buru.</div>
+    <div class="loading-track"><div class="loading-track-fill" id="lTrack"></div></div>
+    <div class="l-steps">
+      <div class="l-step" id="ls0"><div class="l-step-dot"></div>Menganalisis pola 15 jawaban</div>
+      <div class="l-step" id="ls1"><div class="l-step-dot"></div>Menghitung distribusi 5 energi</div>
+      <div class="l-step" id="ls2"><div class="l-step-dot"></div>Membaca confusion pattern</div>
+      <div class="l-step" id="ls3"><div class="l-step-dot"></div>Menyusun insight personal</div>
+      <div class="l-step" id="ls4"><div class="l-step-dot"></div>Menyiapkan Clarity Check kamu</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     S4 — HASIL (7 PAGES)
+══════════════════════════════════════ -->
+<div class="screen" id="sHasil">
+
+  <!-- PAGE 1 — WELCOME -->
+  <div class="rpage active" id="rp1">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots1"></div>
+      <div class="page-ind-num">1 / 7</div>
+    </div>
+    <div class="welcome-wrap">
+      <span class="welcome-eyebrow">Clarity Check™ — Hasil Decode</span>
+      <span class="welcome-emoji" id="wEmoji"></span>
+      <div class="welcome-name" id="wName"></div>
+      <div class="welcome-tipe" id="wTipe"></div>
+      <div class="welcome-quote" id="wQuote"></div>
+      <div class="welcome-kode" id="wKode"></div>
+      <div class="welcome-btn-row">
+        <button class="btn btn-main" onclick="nextRPage()">Lihat Hasil Lengkap →</button>
+        <button class="btn btn-share" onclick="openShare()">✦ Bagikan Hasilku</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 — IDENTITY SNAPSHOT -->
+  <div class="rpage" id="rp2">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots2"></div>
+      <div class="page-ind-num">2 / 7</div>
+    </div>
+    <div class="page-title">Identity Snapshot</div>
+    <div class="page-heading">Begini cara dasarmu<br>berinteraksi dengan dunia.</div>
+    <div class="page-sub" id="idSubtitle"></div>
+
+    <div class="identity-card" id="identityCard">
+      <div class="id-label">Karakter Dominan</div>
+      <div class="id-tipe" id="idTipe"></div>
+      <div class="id-summary" id="idSummary"></div>
+    </div>
+
+    <div class="keyword-row" id="idKeywords"></div>
+
+    <div class="score-card">
+      <div class="sc-title">Distribusi 5 Energi</div>
+      <div id="scoreBars"></div>
+    </div>
+
+    <div class="result-nav">
+      <button class="btn-back-r" onclick="prevRPage()">←</button>
+      <button class="btn-next-r" onclick="nextRPage()">Lanjut: Confusion Snapshot →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3 — CONFUSION SNAPSHOT -->
+  <div class="rpage" id="rp3">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots3"></div>
+      <div class="page-ind-num">3 / 7</div>
+    </div>
+    <div class="page-title">Confusion Snapshot</div>
+    <div class="page-heading">Kenapa kamu sering<br>merasa stuck.</div>
+    <div class="page-sub">Masalahnya bukan malas. Ini tentang pola.</div>
+
+    <div class="confusion-hero" id="confusionHero">
+      <div class="ch-eyebrow" id="chEyebrow">Kamu bukan...</div>
+      <div class="ch-not" id="chNot"></div>
+      <ul class="ch-list" id="chList"></ul>
+    </div>
+
+    <div class="trigger-card">
+      <div class="tc-title">Biasanya mulai terasa berat saat</div>
+      <ul class="tc-list" id="triggerList"></ul>
+    </div>
+
+    <div class="dark-mirror" id="darkMirrorBox">
+      <div class="dm-label" id="dmLabel">Dark Mirror</div>
+      <div class="dm-text" id="dmText"></div>
+    </div>
+
+    <div class="result-nav">
+      <button class="btn-back-r" onclick="prevRPage()">←</button>
+      <button class="btn-next-r" onclick="nextRPage()">Lanjut: Core Strength →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4 — CORE STRENGTH -->
+  <div class="rpage" id="rp4">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots4"></div>
+      <div class="page-ind-num">4 / 7</div>
+    </div>
+    <div class="page-title">Core Strength</div>
+    <div class="page-heading">Kekuatan yang mungkin<br>belum kamu sadari.</div>
+    <div class="page-sub">Bukan pujian kosong. Ini pola yang benar-benar ada dalam dirimu.</div>
+
+    <div class="strength-grid" id="strengthGrid"></div>
+
+    <div class="blindspot-card">
+      <div class="bs-title">Yang Perlu Kamu Tahu</div>
+      <ul class="bs-list" id="blindspotList"></ul>
+      <div class="bs-note" id="blindspotNote"></div>
+    </div>
+
+    <div class="result-nav">
+      <button class="btn-back-r" onclick="prevRPage()">←</button>
+      <button class="btn-next-r" onclick="nextRPage()">Lanjut: Growth Direction →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 5 — GROWTH DIRECTION -->
+  <div class="rpage" id="rp5">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots5"></div>
+      <div class="page-ind-num">5 / 7</div>
+    </div>
+    <div class="page-title">Growth Direction</div>
+    <div class="page-heading">Arah berkembang yang<br>paling cocok untukmu.</div>
+    <div class="page-sub">Bukan tentang menjadi orang lain. Tapi cara berkembang yang selaras dengan cara kerja otakmu.</div>
+
+    <div class="growth-hero" id="growthHero">
+      <div class="gh-label" id="ghLabel">Area Potensial</div>
+      <div class="gpill-row" id="growthPills"></div>
+      <div class="gh-desc" id="growthDesc"></div>
+    </div>
+
+    <div class="belajar-card">
+      <div class="blj-title">Cara Belajar yang Cocok</div>
+      <div class="btag-row" id="belajarTags"></div>
+      <div class="blj-desc" id="belajarDesc"></div>
+    </div>
+
+    <div id="bonusGoldar"></div>
+
+    <div class="result-nav">
+      <button class="btn-back-r" onclick="prevRPage()">←</button>
+      <button class="btn-next-r" onclick="nextRPage()">Lanjut: Reflection Trigger →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 6 — REFLECTION TRIGGER -->
+  <div class="rpage" id="rp6">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots6"></div>
+      <div class="page-ind-num">6 / 7</div>
+    </div>
+    <div class="page-title">Reflection Trigger</div>
+    <div class="page-heading">Tiga pertanyaan<br>yang layak kamu pikirkan.</div>
+
+    <div class="reflection-intro">
+      Bukan kuis. Bukan tugas. Cukup baca pelan-pelan dan biarkan pertanyaan ini duduk di kepalamu.
+    </div>
+
+    <div class="rf-list">
+      <div class="rf-item">
+        <div class="rf-num">01</div>
+        <div class="rf-q">Hal apa yang sudah lama kamu tahu harus kamu lakukan, tapi masih terus kamu tunda?</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-num">02</div>
+        <div class="rf-q">Kalau satu hal dari hidupmu tidak berubah selama 1 tahun ke depan, apa yang paling kamu sesali?</div>
+      </div>
+      <div class="rf-item">
+        <div class="rf-num">03</div>
+        <div class="rf-q">Siapa versi dirimu yang ingin kamu jadikan kenyataan — dan apa yang selama ini menghalanginya?</div>
+      </div>
+    </div>
+
+    <div class="reflection-note">
+      Tidak ada jawaban yang benar atau salah di sini.<br>
+      Yang paling penting adalah jujur dengan dirimu sendiri.
+    </div>
+
+    <div class="result-nav">
+      <button class="btn-back-r" onclick="prevRPage()">←</button>
+      <button class="btn-next-r" onclick="nextRPage()">Lanjut: Langkah Berikutnya →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 7 — UPGRADE INVITATION (2 PRODUK) -->
+  <div class="rpage" id="rp7">
+    <div class="page-ind">
+      <div class="page-ind-dots" id="piDots7"></div>
+      <div class="page-ind-num">7 / 7</div>
+    </div>
+
+    <!-- HEADLINE -->
+    <div class="up7-headline">
+      <span class="up7-eyebrow">Yang belum kamu lihat</span>
+      <div class="up7-title">Hasil ini baru<br>permukaannya.</div>
+      <div class="up7-sub">Kamu sudah tahu <em>siapa</em> kamu. Tapi masih ada pertanyaan yang lebih penting yang belum terjawab.</div>
+    </div>
+
+    <!-- EDUKASI -->
+    <div class="up7-edu">
+      <div class="up7-edu-title">Kenapa banyak orang tetap stuck<br>walaupun sudah banyak belajar?</div>
+      <div class="up7-edu-body">Bukan karena kurang ilmu. Tapi karena tidak punya <strong>clarity</strong> — kejelasan tentang pola diri sendiri, fokus yang tepat, dan langkah berikutnya yang benar-benar layak dilakukan.</div>
+      <div class="up7-edu-list">
+        <div class="up7-edu-item">
+          <span class="up7-edu-icon">◎</span>
+          <span>Tahu banyak hal, tapi tidak tahu <em>mana yang harus diprioritaskan</em></span>
+        </div>
+        <div class="up7-edu-item">
+          <span class="up7-edu-icon">◎</span>
+          <span>Sudah mulai berkali-kali, tapi <em>selalu kembali ke titik yang sama</em></span>
+        </div>
+        <div class="up7-edu-item">
+          <span class="up7-edu-icon">◎</span>
+          <span>Merasa perlu lebih banyak informasi, padahal yang dibutuhkan adalah <em>arah yang lebih jelas</em></span>
+        </div>
+      </div>
+      <div class="up7-edu-note">Clarity Check™ yang baru kamu selesaikan membantumu melihat polamu. Tapi untuk benar-benar bergerak — kamu butuh peta yang lebih lengkap.</div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="up7-divider">
+      <span>Pilih peta yang sesuai kebutuhanmu</span>
+    </div>
+
+    <!-- PRODUK 1 — Rp99.000 -->
+    <div class="up7-card up7-card-base">
+      <div class="up7-card-header">
+        <div class="up7-card-badge">Insight + Action</div>
+        <div class="up7-card-name">MindHack Clarity Blueprint™</div>
+        <div class="up7-card-goal">"Sekarang saya mengerti apa yang sebenarnya terjadi pada diri saya."</div>
+        <div class="up7-card-price">
+          <span class="up7-price-main">Rp99.000</span>
+          <span class="up7-price-sub">Dikirim via WhatsApp · 1×24 jam kerja</span>
+        </div>
+      </div>
+
+      <div class="up7-feat-list">
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Identity Decode</div>
+            <div class="up7-feat-desc">Peta karakter dominan, kekuatan utama, dan cara berpikirmu yang sesungguhnya</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Confusion Decode</div>
+            <div class="up7-feat-desc">Penyebab utama kenapa kamu sering bingung, stuck, dan merasa tidak maju</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Pattern Decode</div>
+            <div class="up7-feat-desc">Pola berulang yang tanpa sadar membuatmu kembali ke masalah yang sama</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Blindspot Analysis</div>
+            <div class="up7-feat-desc">Hal-hal penting yang belum kamu sadari tentang cara kamu berpikir dan bergerak</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Clarity Recommendation</div>
+            <div class="up7-feat-desc">Rekomendasi prioritas yang paling layak difokuskan — personal, bukan generik</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Focus Plan 7 Hari</div>
+            <div class="up7-feat-desc">Action plan sederhana untuk 7 hari ke depan agar langsung bisa bergerak</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-green"></div>
+          <div>
+            <div class="up7-feat-name">Reflection Guide 7 Hari</div>
+            <div class="up7-feat-desc">Panduan refleksi harian agar tidak kehilangan arah di tengah jalan</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="up7-btn up7-btn-base" onclick="mintaBlueprint99()">
+        Minta Clarity Blueprint™ — Rp99.000
+      </button>
+    </div>
+
+    <!-- PRODUK 2 — Rp199.000 -->
+    <div class="up7-card up7-card-plus">
+      <div class="up7-plus-label">Paling Direkomendasikan</div>
+      <div class="up7-card-header">
+        <div class="up7-card-badge up7-badge-gold">Insight + Action + Pendampingan</div>
+        <div class="up7-card-name">MindHack Clarity Blueprint Plus™</div>
+        <div class="up7-card-goal">"Saya tidak hanya mendapat insight — ada yang membantu saya benar-benar mulai bergerak."</div>
+        <div class="up7-card-price">
+          <span class="up7-price-main up7-price-gold">Rp199.000</span>
+          <span class="up7-price-sub">Semua isi Blueprint™ + pendampingan 30 hari</span>
+        </div>
+      </div>
+
+      <div class="up7-includes-label">Semua isi Blueprint™, ditambah:</div>
+
+      <div class="up7-feat-list">
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Reflection Checkpoint Hari ke-7</div>
+            <div class="up7-feat-desc">Evaluasi perkembangan setelah menjalankan action plan — bukan dibiarkan jalan sendiri</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Personal Clarity Review</div>
+            <div class="up7-feat-desc">Review personal berdasarkan hasil refleksi yang kamu kirim — bukan template, tapi respons nyata</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Next Step Recommendation</div>
+            <div class="up7-feat-desc">Arahan langkah berikutnya yang lebih spesifik berdasarkan progres nyatamu</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Priority Adjustment</div>
+            <div class="up7-feat-desc">Bantuan menentukan apa yang harus dilanjutkan, diparkir, atau dihentikan setelah 7 hari</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Focus Plan 30 Hari</div>
+            <div class="up7-feat-desc">Peta fokus dan prioritas selama 30 hari — bukan 7 hari, tapi perjalanan satu bulan penuh</div>
+          </div>
+        </div>
+        <div class="up7-feat-item">
+          <div class="up7-feat-dot up7-dot-gold"></div>
+          <div>
+            <div class="up7-feat-name up7-name-gold">Reflection Guide 30 Hari</div>
+            <div class="up7-feat-desc">Panduan refleksi harian agar tetap bergerak dan tidak kehilangan fokus selama 30 hari</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="up7-btn up7-btn-plus" onclick="mintaBlueprint199()">
+        ✦ Minta Clarity Blueprint Plus™ — Rp199.000
+      </button>
+    </div>
+
+    <!-- PERBANDINGAN RINGKAS -->
+    <div class="up7-compare">
+      <div class="up7-compare-title">Singkatnya, perbedaannya adalah:</div>
+      <div class="up7-compare-row">
+        <div class="up7-compare-col up7-col-base">
+          <div class="up7-col-name">Blueprint™</div>
+          <div class="up7-col-desc">Kamu dapat <strong>peta</strong> — tahu ke mana harus pergi dan apa yang harus dilakukan 7 hari ke depan.</div>
+        </div>
+        <div class="up7-compare-vs">vs</div>
+        <div class="up7-compare-col up7-col-plus">
+          <div class="up7-col-name">Blueprint Plus™</div>
+          <div class="up7-col-desc">Kamu dapat <strong>peta + teman perjalanan</strong> — ada yang mengecek apakah kamu benar-benar sudah berjalan selama 30 hari.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHARE + PDF -->
+    <div class="share-btn-row" style="margin-top:20px">
+      <button class="btn btn-share" onclick="openShare()">✦ Bagikan Hasilku</button>
+      <button class="btn-pdf" onclick="simpanPDF()">⬇ Simpan PDF</button>
+    </div>
+
+    <div class="disclaimer">
+      MindHack Clarity Check™ adalah alat refleksi berbasis pola jawaban.<br>
+      Bukan diagnosis psikologis. Gunakan sebagai cermin, bukan label permanen.<br><br>
+      🛒 lynk.id/mindhacklearning &nbsp;·&nbsp; © 2026 MindHack Learning
+    </div>
+
+    <div class="restart-link" onclick="restart()">↺ Ulangi dari awal</div>
+  </div>
+
+</div><!-- /sHasil -->
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════ -->
+<script>
+// ─────────────────────────────────────────
+// DATA PERTANYAAN
+// ─────────────────────────────────────────
+const QS=[
+  {t:"Saat akan mulai belajar sesuatu yang baru, apa yang paling bikin kamu semangat?",h:"Pilih yang paling mendekati perasaanmu, bukan yang terlihat bagus.",o:[
+    {t:"Membayangkan betapa kerennya aku nanti kalau sudah bisa — visualisasi impian akhirnya.",s:[0,2,0,0,0]},
+    {t:"Rasa penasaran mendalam — aku harus paham sistemnya sampai ke akar-akarnya.",s:[0,0,2,0,0]},
+    {t:"Tahu bahwa ini akan memberi dampak nyata buat orang-orang di sekitarku.",s:[0,0,0,0,2]},
+    {t:"Ada yang menantangku, atau aku lihat orang lain berhasil dan ingin melampaui.",s:[2,0,0,0,0]},
+  ]},
+  {t:"Ketika dapat ide atau tugas baru, kamu biasanya...",h:"Jujur — mana yang paling sering terjadi?",o:[
+    {t:"Langsung eksekusi. Mikir belakangan — yang penting mulai dulu.",s:[2,0,1,0,0]},
+    {t:"Muter-muter dulu di kepala sebelum bergerak — butuh waktu pemanasan.",s:[0,2,0,0,0]},
+    {t:"Tergantung mood hari ini — kadang langsung, kadang ditunda.",s:[0,0,0,0,2]},
+    {t:"Kumpulkan fakta dulu sebelum mulai — tidak mau asal jalan.",s:[0,0,0,2,0]},
+  ]},
+  {t:"Saat ada tekanan atau deadline mendadak, reaksimu biasanya...",h:"",o:[
+    {t:"Panik sebentar, tapi energiku justru naik saat tertekan — langsung jalan.",s:[2,0,0,0,0]},
+    {t:"Tetap jalan pelan tapi pasti — tidak mudah panik, tidak terburu-buru.",s:[0,2,0,0,0]},
+    {t:"Langsung buat rencana sistematis — tanpa banyak emosi.",s:[0,0,2,0,0]},
+    {t:"Bekerja keras lebih dari biasanya — sudah terbiasa dengan tekanan.",s:[0,0,0,2,0]},
+    {t:"Mencoba tetap tenang dan mengalir — kalau dipaksa, justru tidak produktif.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Kelemahan mana yang paling sering kamu rasakan sendiri?",h:"Ini yang paling susah diakui — tapi justru paling akurat. Pilih yang paling jujur.",o:[
+    {t:"Mudah kehilangan semangat kalau tidak ada yang mengapresiasi atau mendukung.",s:[2,0,0,0,0]},
+    {t:"Punya banyak ide bagus tapi jarang ada yang benar-benar selesai.",s:[0,2,0,0,0]},
+    {t:"Terlalu perfeksionis — sering tidak mulai karena belum merasa siap.",s:[0,0,2,1,0]},
+    {t:"Banyak hal dimulai tapi tidak dituntaskan — lebih suka mengalir ke hal berikutnya.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Kamu belajar paling efektif ketika...",h:"",o:[
+    {t:"Ada orang yang menjelaskan langsung dan bisa aku rasakan feel-nya.",s:[2,0,0,0,0]},
+    {t:"Dikasih gambaran besar dulu — baru detail. Jangan langsung step-by-step.",s:[0,2,0,0,0]},
+    {t:"Ada kerangka yang logis dan sistematis dari awal.",s:[0,0,2,0,0]},
+    {t:"Punya waktu mengulang-ulang dan menyerap pelan-pelan.",s:[0,0,0,2,0]},
+    {t:"Suasananya nyaman, tidak ada tekanan, bisa mengikuti ritme sendiri.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Hal yang paling bikin frustrasi dalam belajar atau bekerja adalah...",h:"",o:[
+    {t:"Tidak ada yang peduli atau mengapresiasi — kerasa sia-sia.",s:[2,0,0,0,0]},
+    {t:"Dipaksa ikut aturan kaku tanpa boleh eksplorasi sendiri.",s:[0,2,0,0,0]},
+    {t:"Harus bekerja dengan orang yang tidak logis.",s:[0,0,2,0,0]},
+    {t:"Dipaksa cepat tanpa waktu untuk benar-benar memahami.",s:[0,0,0,2,0]},
+    {t:"Ada konflik atau suasana yang tidak harmonis.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Dalam hubungan dengan orang lain, kamu lebih sering...",h:"",o:[
+    {t:"Menjadi pusat perhatian — orang-orang suka mendengarkanku bicara.",s:[2,0,0,0,0]},
+    {t:"Punya lingkaran kecil yang dipilih selektif — kualitas lebih penting dari kuantitas.",s:[0,2,0,0,0]},
+    {t:"Menghargai orang kompeten dan to the point — tidak suka basa-basi.",s:[0,0,2,0,0]},
+    {t:"Setia dan bisa diandalkan — orang tahu bisa percaya padaku.",s:[0,0,0,2,0]},
+    {t:"Menjadi pendengar dan penyeimbang — tidak suka konflik.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Saat dikritik atau mendapat feedback negatif, biasanya kamu...",h:"",o:[
+    {t:"Merasa sakit hati lebih dulu — butuh waktu sebelum bisa menerima.",s:[2,0,0,0,0]},
+    {t:"Kritis balik — kalau tidak masuk akal, tidak akan langsung aku terima.",s:[0,2,0,0,0]},
+    {t:"Analisis dulu apakah kritiknya valid — kalau logis, langsung diperbaiki.",s:[0,0,2,0,0]},
+    {t:"Menerimanya sebagai bahan untuk jadi lebih baik.",s:[0,0,0,2,0]},
+    {t:"Coba tidak dibawa perasaan, tapi kalau terlalu sering, aku bisa menjauh diam-diam.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Kamu bekerja paling produktif ketika...",h:"",o:[
+    {t:"Ada orang lain di sekitar — energiku naik kalau ada yang lihat dan mendukung.",s:[2,0,0,0,0]},
+    {t:"Bebas bereksperimen tanpa ada yang mengatur langkah-langkahku.",s:[0,2,0,0,0]},
+    {t:"Punya target yang jelas dan timeline yang realistis.",s:[0,0,2,0,0]},
+    {t:"Lingkungannya teratur dan aku tahu persis apa yang harus dilakukan.",s:[0,0,0,2,0]},
+    {t:"Tidak ada tekanan waktu dan bisa mengikuti alur yang natural.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Dalam hal uang dan keputusan finansial, kamu cenderung...",h:"",o:[
+    {t:"Cukup impulsif — kalau ada yang menarik dan mau, cenderung langsung.",s:[2,0,0,0,0]},
+    {t:"Selektif — tidak sembarangan, tapi kalau sudah mau, susah ditahan.",s:[0,2,0,0,0]},
+    {t:"Kalkulatif — selalu ada analisis untung-rugi sebelum keputusan besar.",s:[0,0,2,0,0]},
+    {t:"Hemat dan terencana — uang harus diatur dengan baik dari awal.",s:[0,0,0,2,0]},
+    {t:"Fleksibel — tidak terlalu ketat tapi juga tidak boros.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Saat harus membuat keputusan penting, kamu lebih mengandalkan...",h:"",o:[
+    {t:"Perasaan dan intuisi — kalau rasanya benar, itu cukup.",s:[1,0,0,0,2]},
+    {t:"Visi dan gambaran besar — apakah selaras dengan impian dan nilai-nilaiku?",s:[0,2,0,0,0]},
+    {t:"Logika dan analisis — data dan fakta lebih bisa dipercaya.",s:[0,0,2,0,0]},
+    {t:"Pengalaman dan bukti nyata — apa yang sudah terbukti bekerja sebelumnya?",s:[0,0,0,2,0]},
+  ]},
+  {t:"Hasil belajar yang paling memuaskan bagimu adalah...",h:"",o:[
+    {t:"Bisa menyampaikan dan memengaruhi orang lain dengan apa yang kupelajari.",s:[2,0,0,0,0]},
+    {t:"Menghasilkan sesuatu yang orisinal dan berbeda dari yang sudah ada.",s:[0,2,0,0,0]},
+    {t:"Menguasai sistem dan bisa menjelaskannya secara logis.",s:[0,0,2,0,0]},
+    {t:"Memiliki pemahaman yang solid dan tidak mudah goyah.",s:[0,0,0,2,0]},
+    {t:"Bisa membantu orang lain dengan apa yang sudah kupelajari.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Soal rutinitas harian, kamu lebih...",h:"",o:[
+    {t:"Suka variasi — rutinitas yang sama setiap hari bikin cepat bosan.",s:[2,1,0,0,0]},
+    {t:"Punya sistem ketat sendiri — bekerja paling baik dengan jadwal terstruktur.",s:[0,0,2,0,0]},
+    {t:"Punya rutinitas konsisten — perubahan mendadak bisa menggangguku.",s:[0,0,0,2,0]},
+    {t:"Santai dan fleksibel — aku ikuti apa yang terasa benar hari ini.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Saat ada aturan yang menurutmu tidak masuk akal, biasanya kamu...",h:"",o:[
+    {t:"Ekspresi frustrasinya keluar — susah pura-pura setuju kalau tidak setuju.",s:[2,0,0,0,0]},
+    {t:"Diam-diam mencari jalan sendiri yang lebih sesuai.",s:[0,2,0,0,0]},
+    {t:"Mengkritisi secara logis dan mencoba mengubahnya lewat argumen.",s:[0,0,2,0,0]},
+    {t:"Ikut dulu sambil tunggu momen yang tepat.",s:[0,0,0,2,0]},
+    {t:"Mencoba menyesuaikan diri — tidak ingin ada konflik yang tidak perlu.",s:[0,0,0,0,2]},
+  ]},
+  {t:"Menurutmu, 'sukses' yang paling bermakna adalah ketika...",h:"Tidak ada yang salah di sini — ini tentang apa yang benar-benar kamu rasakan.",o:[
+    {t:"Orang-orang melihatku, mendengarkanku, dan terinspirasi oleh yang kulakukan.",s:[2,0,0,0,0]},
+    {t:"Aku berhasil menciptakan sesuatu yang orisinal dan meninggalkan jejak nyata.",s:[0,2,0,0,0]},
+    {t:"Aku mencapai target yang ditetapkan dan hasilnya bisa diukur.",s:[0,0,2,0,0]},
+    {t:"Aku bisa memberikan kehidupan yang stabil untuk orang-orang yang kusayangi.",s:[0,0,0,2,0]},
+    {t:"Aku merasa damai, bebas, dan bisa membantu orang dengan caraku sendiri.",s:[0,0,0,0,2]},
+  ]},
+];
+
+// ─────────────────────────────────────────
+// DATA TIPE
+// ─────────────────────────────────────────
+const TIPE=[
+  { // 0 — Bara
+    nama:"Bara",kode:"BARA",emoji:"🔥",
+    color:"var(--bara)",bg:"var(--bara-bg)",border:"var(--bara-bd)",
+    quote:{pelajar:"Kamu bukan malas. Kamu hanya belum menemukan semangat yang benar-benar menyalakanmu.",guru:"Kamu bukan sekadar pengajar. Kamu adalah energi yang menggerakkan orang lain.",founder:"Kamu bukan tidak konsisten. Kamu hanya butuh panggung yang tepat untuk menyala.",ibu:"Kamu bukan terlalu emosional. Kamu adalah kehangatan yang orang lain cari.",profesional:"Kamu bukan tidak produktif. Kamu cuma perlu lingkungan yang benar-benar mendukungmu.",kreator:"Kamu bukan tidak berbakat. Kamu hanya perlu audiens yang bisa merasakan energimu.",lainnya:"Kamu bukan mudah menyerah. Kamu hanya perlu alasan yang kuat untuk terus menyala."},
+    welcome_quote:"Kamu bukan tidak konsisten.\nKamu hanya belum menemukan lingkungan\nyang benar-benar mendukung caramu berkembang.",
+    keywords:["Ekspresif","Berpengaruh","Mood-driven","Spontan"],
+    id_summary:"Kamu cenderung bergerak dari dorongan emosional dan semangat. Energimu menular — orang merasa kamu hadir saat kamu hadir. Kamu berkembang bukan dari sistem kaku, tapi dari rasa bahwa apa yang kamu lakukan benar-benar berarti.",
+    confusion_bukan:"malas atau tidak peduli.",
+    confusion_tetapi:["Kamu cenderung lebih butuh motivasi eksternal dari rata-rata orang","Energimu kemungkinan sangat bergantung pada suasana dan dukungan sekitar","Tanpa itu, kamu bisa lebih cepat kehilangan arah dari yang kamu sadari"],
+    confusion_trigger:["Tidak ada yang mengapresiasi usahamu","Suasana terasa dingin atau tidak mendukung","Merasa sendirian dalam prosesnya"],
+    dark_mirror:"Kadang kamu terlihat bersemangat di luar, padahal di dalam kamu sedang mencari seseorang yang benar-benar melihatmu — bukan hanya apa yang kamu hasilkan.",
+    kekuatan:["Kemampuan memengaruhi dan menginspirasi orang lain hanya dengan kehadiranmu","Komunikasi hangat yang membuat orang merasa benar-benar didengar","Membangun relasi yang bermakna dalam waktu singkat","Energi yang justru naik saat ada tantangan dan tekanan"],
+    hambatan:["Cenderung kehilangan semangat saat tidak ada apresiasi dari sekitar","Konsistensi di hari-hari tanpa motivasi eksternal bisa menjadi tantangan besar","Terlalu bergantung pada mood dan suasana hati untuk produktif"],
+    hambatan_note:"Terutama saat merasa tidak dilihat atau diabaikan oleh lingkungan sekitar.",
+    growth_pills:["Komunikasi","Kepemimpinan","Konten","Pendidikan","Public Speaking"],
+    growth_desc:"Kamu cenderung berkembang lebih cepat di lingkungan yang suportif dan memberimu panggung untuk berbagi. Bukan soal dikenal banyak orang — tapi soal merasa bahwa apa yang kamu lakukan dilihat dan dihargai.",
+    belajar_tags:["Diskusi langsung","Rekam & dengar ulang","Bersama orang lain","Koneksi emosional"],
+    belajar_desc:"Kamu cenderung lebih cepat memahami sesuatu saat ada interaksi manusiawi — bukan belajar sendiri dengan buku. Rekam penjelasan dan dengar ulang sampai terasa benar-benar masuk.",
+    goldar_bonus:{O:"Energi ekspresifmu kemungkinan makin kuat dan percaya diri.",A:"Ada sisi analitis yang cenderung menyeimbangkan emosimu.",B:"Kreativitas dan visi yang melengkapi semangatmu.",AB:"Kepraktisan yang cenderung menjangkar energimu agar lebih terarah."}
+  },
+  { // 1 — Tumbuh
+    nama:"Tumbuh",kode:"TUMBUH",emoji:"🌿",
+    color:"var(--tumbuh)",bg:"var(--tumbuh-bg)",border:"var(--tumbuh-bd)",
+    quote:{pelajar:"Kamu bukan lambat belajar. Kamu hanya perlu memahami 'kenapa' sebelum bisa memahami 'bagaimana'.",guru:"Kamu bukan guru biasa. Kamu membangun cara pandang, bukan sekadar menyampaikan materi.",founder:"Kamu bukan tidak fokus. Kamu hanya sedang menunggu gambaran besar yang benar-benar masuk akal.",ibu:"Kamu bukan perfeksionis berlebihan. Kamu punya standar tinggi karena kamu peduli.",profesional:"Kamu bukan susah diatur. Kamu hanya butuh memahami alasannya sebelum bisa bergerak sepenuh hati.",kreator:"Kamu bukan kekurangan ide. Kamu kelebihan ide — yang perlu diselesaikan hanya satu.",lainnya:"Kamu bukan tidak konsisten. Kamu hanya sulit berkembang di sistem yang tidak sesuai cara berpikirmu."},
+    welcome_quote:"Kamu bukan tidak fokus.\nKamu hanya belum menemukan satu arah\nyang cukup bermakna untuk benar-benar kamu kejar.",
+    keywords:["Visioner","Kreatif","Big Picture","Eksploratif"],
+    id_summary:"Kamu melihat kemungkinan di mana orang lain melihat keterbatasan. Pikiranmu bergerak cepat dan luas — menghubungkan hal-hal yang tampak tidak berhubungan. Kamu butuh makna sebelum bisa bergerak sepenuh hati.",
+    confusion_bukan:"malas atau tidak konsisten.",
+    confusion_tetapi:["Kamu kemungkinan membutuhkan 'pemanasan' lebih lama dari rata-rata orang","Tanpa makna yang jelas, motivasimu cenderung sulit tersulut","Kamu biasanya menyimpan banyak hal di kepala sebelum benar-benar bergerak"],
+    confusion_trigger:["Dipaksa mengikuti langkah-langkah kaku tanpa konteks besar","Tidak tahu 'untuk apa' sesuatu dipelajari","Terlalu banyak detail teknis sebelum gambaran besarnya jelas"],
+    dark_mirror:"Kamu sering melihat potensi besar di ide-idemu — tapi diam-diam tahu bahwa banyak dari ide itu masih terkubur di kepala, belum pernah benar-benar dimulai.",
+    kekuatan:["Melihat pola besar dan menghubungkan banyak hal menjadi ide baru yang orisinal","Kreativitas yang cenderung susah ditiru — koneksi lintas bidang yang natural","Kemampuan merangkai gagasan dan storytelling yang kuat","Melihat potensi di situasi yang orang lain anggap biasa atau mustahil"],
+    hambatan:["Ide cenderung menumpuk tanpa ada yang benar-benar selesai","Sulit fokus pada satu arah terlalu lama — selalu ada yang lebih menarik","Cenderung mulai banyak hal sebelum yang sebelumnya benar-benar tuntas"],
+    hambatan_note:"Terutama saat tidak ada sistem atau deadline yang memaksamu menyelesaikan sesuatu.",
+    growth_pills:["Kreativitas","Konten","Bisnis edukasi","Desain","Strategi"],
+    growth_desc:"Kamu cenderung berkembang paling cepat di lingkungan yang menghargai ide orisinal dan memberimu ruang untuk bereksperimen. Bukan lingkungan yang memaksamu mengikuti sistem orang lain.",
+    belajar_tags:["Gambaran besar dulu","Visual sederhana","Eksplorasi bebas","Diskusi ide"],
+    belajar_desc:"Kamu cenderung lebih cepat memahami sesuatu saat sudah tahu 'kenapa' dan 'untuk apa' sebelum masuk ke 'bagaimana'. Jangan paksa langkah-langkah sebelum konteksnya jelas.",
+    goldar_bonus:{O:"Keberanian ekstra yang mendorong ide-idemu lebih berani dieksekusi.",A:"Struktur yang cenderung membantu ide-idemu tidak hanya berhenti di kepala.",B:"Double kreativitas — visi dan imajinasi yang sangat kuat.",AB:"Kemampuan analitis yang membantu menyortir mana ide yang benar-benar layak dikejar."}
+  },
+  { // 2 — Baja
+    nama:"Baja",kode:"BAJA",emoji:"⚙️",
+    color:"var(--baja)",bg:"var(--baja-bg)",border:"var(--baja-bd)",
+    quote:{pelajar:"Kamu bukan lambat. Kamu hanya tidak mau bergerak sebelum sistemnya benar-benar masuk akal.",guru:"Kamu bukan kaku. Kamu membangun fondasi yang kokoh agar muridmu tidak mudah goyah.",founder:"Kamu bukan terlalu analitis. Kamu hanya butuh data yang cukup sebelum bisa yakin bergerak.",ibu:"Kamu bukan terlalu ketat. Kamu peduli pada kualitas karena kamu tahu standar seperti apa yang terbaik.",profesional:"Kamu bukan perfeksionis berlebihan. Kamu hanya memiliki standar yang tidak semua orang punya.",kreator:"Kamu bukan tidak kreatif. Kamu kreatif dengan cara yang lebih terstruktur dan presisi.",lainnya:"Kamu bukan lambat berkembang. Kamu hanya perlu sistem yang masuk akal sebelum bisa sepenuhnya bergerak."},
+    welcome_quote:"Kamu bukan terlalu kaku.\nKamu hanya membangun dengan standar\nyang tidak semua orang mengerti.",
+    keywords:["Analitis","Sistematis","Problem Solver","Presisi"],
+    id_summary:"Kamu mengukur segalanya. Tidak mudah bergerak tanpa alasan yang masuk akal. Berpikir sebelum bertindak — selalu. Ini bukan kelemahan, ini cara kerjamu yang membuat hasilmu cenderung lebih solid dari rata-rata.",
+    confusion_bukan:"kaku atau tidak kreatif.",
+    confusion_tetapi:["Perfeksionismemu cenderung membuatmu sulit mulai sebelum 'siap sempurna'","Kamu biasanya butuh logika yang masuk akal sebelum bisa bergerak sepenuh hati","Tanpa sistem yang jelas, energimu bisa terbuang ke arah yang tidak produktif"],
+    confusion_trigger:["Harus bekerja tanpa sistem atau arah yang jelas","Berinteraksi dengan cara kerja yang tidak logis","Dipaksa berkompromi dengan standar yang lebih rendah dari yang kamu inginkan"],
+    dark_mirror:"Kadang kamu terlihat sangat yakin dengan logikamu — tapi diam-diam ada bagian dari kamu yang takut kalau setelah semua persiapannya matang, hasilnya tetap tidak sempurna.",
+    kekuatan:["Berpikir strategis dan cenderung menemukan solusi dari masalah yang rumit","Membangun sistem yang efisien dan bisa direplikasi bertahun-tahun ke depan","Analisis mendalam yang tidak semua orang miliki atau mau lakukan","Tidak mudah tergoda tren — selalu berpikir dari akar masalah"],
+    hambatan:["Perfeksionisme yang cenderung menghambat untuk memulai langkah pertama","Terlalu banyak kalkulasi sebelum bergerak, hingga momentum hilang","Sulit mendelegasikan karena standar yang sangat tinggi untuk orang lain"],
+    hambatan_note:"Terutama saat merasa kondisinya belum cukup ideal untuk memulai.",
+    growth_pills:["Teknologi","Analisis data","Strategi","Pendidikan","Riset"],
+    growth_desc:"Kamu cenderung berkembang paling cepat di lingkungan yang menghargai presisi, logika, dan hasil kerja yang terukur. Bukan lingkungan yang menilai dari kecepatan, tapi dari kualitas.",
+    belajar_tags:["Kerangka sistematis","Catat sambil belajar","Repetisi terstruktur","Target jelas"],
+    belajar_desc:"Kamu cenderung lebih cepat memahami sesuatu lewat skema dan kerangka yang logis. Catat sambil mendengar, dan buat target yang spesifik sebelum mulai belajar.",
+    goldar_bonus:{O:"Kepercayaan diri yang cenderung membuat logikamu lebih berani tampil.",A:"Double presisi — ketajaman analisis yang sangat kuat.",B:"Kreativitas yang cenderung melunakkan kekakuan sistemmu.",AB:"Ketekunan ekstra yang memperkuat konsistensimu."}
+  },
+  { // 3 — Bumi
+    nama:"Bumi",kode:"BUMI",emoji:"🏔️",
+    color:"var(--bumi)",bg:"var(--bumi-bg)",border:"var(--bumi-bd)",
+    quote:{pelajar:"Kamu bukan lambat. Kamu sedang membangun pemahaman yang tidak mudah goyah.",guru:"Kamu bukan terlalu kaku dalam metode. Kamu sedang memberi pondasi yang muridmu butuhkan.",founder:"Kamu bukan terlalu lambat bergerak. Kamu sedang memastikan setiap langkah punya fondasi yang kuat.",ibu:"Kamu bukan terlalu protektif. Kamu mencintai dengan cara yang konsisten dan bisa diandalkan.",profesional:"Kamu bukan tidak ambisius. Kamu membangun sesuatu yang bertahan lama, bukan hanya terlihat cepat.",kreator:"Kamu bukan kurang ide. Kamu sedang memastikan satu ide ini benar-benar matang sebelum keluar.",lainnya:"Kamu bukan tidak mau berkembang. Kamu hanya perlu fondasi yang kuat sebelum bisa naik lebih tinggi."},
+    welcome_quote:"Kamu bukan lambat.\nKamu sedang membangun fondasi\nyang orang lain lompati begitu saja.",
+    keywords:["Tekun","Setia","Konsisten","Bisa Diandalkan"],
+    id_summary:"Kamu adalah fondasi bagi orang-orang di sekitarmu. Membangun dari dalam, bukan dari permukaan. Kamu tidak mudah goyah — tapi butuh waktu dan kestabilan untuk bisa menampilkan versi terbaikmu.",
+    confusion_bukan:"lambat atau tidak mau berkembang.",
+    confusion_tetapi:["Kamu cenderung memproses informasi lebih dalam dari rata-rata — butuh lebih banyak waktu","Seringkali sulit memulai karena kecenderungan menunggu kondisi yang lebih sempurna","Pengulangan dan ketekunan adalah cara berpikirmu — bukan kelemahan yang harus diubah"],
+    confusion_trigger:["Dipaksa belajar atau memutuskan terlalu cepat","Perubahan mendadak tanpa persiapan yang cukup","Tidak ada panduan atau sistem yang jelas untuk diikuti"],
+    dark_mirror:"Kamu sering menjadi orang yang paling bisa diandalkan oleh orang lain — tapi diam-diam, kamu juga yang paling jarang meminta bantuan saat kamu sendiri sedang kesulitan.",
+    kekuatan:["Konsistensi jangka panjang yang cenderung sulit ditiru orang lain","Memori kuat untuk materi yang sudah dipelajari secara mendalam","Ketelitian dan keandalan dalam menyelesaikan tanggung jawab sampai tuntas","Kemampuan menahan tekanan jangka panjang yang tidak semua orang punya"],
+    hambatan:["Cenderung menunggu kondisi sempurna sebelum berani mulai","Sulit beradaptasi saat ada perubahan mendadak di tengah proses","Bisa terlalu keras pada diri sendiri kalau hasilnya tidak sesuai standar"],
+    hambatan_note:"Terutama saat merasa belum 'siap' padahal sebenarnya sudah lebih dari cukup untuk memulai.",
+    growth_pills:["Pendidikan","Keuangan","Manajemen","Penelitian","Bisnis stabil"],
+    growth_desc:"Kamu cenderung berkembang paling cepat di lingkungan yang menghargai ketekunan dan memberimu waktu untuk bertumbuh secara mendalam. Bukan lingkungan yang mengukur kecepatan.",
+    belajar_tags:["Pengulangan bertahap","Catat sambil dengar","Sistem konsisten","Fakta & bukti"],
+    belajar_desc:"Kamu cenderung lebih cepat memahami sesuatu lewat pengulangan yang teratur dan metode yang konsisten. Tidak perlu terburu-buru — kedalamanmu adalah kekuatan.",
+    goldar_bonus:{O:"Kepercayaan diri yang cenderung membuatmu lebih mudah tampil dan berbagi.",A:"Ketajaman analitis yang melengkapi ketekunanmu.",B:"Kreativitas dan fleksibilitas yang cenderung menyeimbangkan sifat sistematismu.",AB:"Double ketekunan — kesetiaan dan konsistensimu sangat kuat."}
+  },
+  { // 4 — Arus
+    nama:"Arus",kode:"ARUS",emoji:"💧",
+    color:"var(--arus)",bg:"var(--arus-bg)",border:"var(--arus-bd)",
+    quote:{pelajar:"Kamu bukan tidak fokus. Kamu hanya tidak bisa berkembang di bawah tekanan yang tidak perlu.",guru:"Kamu bukan kurang tegas. Kamu memimpin dengan cara yang membuat orang merasa aman untuk belajar.",founder:"Kamu bukan tidak ambisius. Kamu sedang mencari cara berkembang yang selaras dengan nilai-nilaimu.",ibu:"Kamu bukan terlalu santai. Kamu sedang menciptakan ruang aman yang keluargamu butuhkan.",profesional:"Kamu bukan tidak produktif. Kamu hanya perlu lingkungan yang benar-benar mendukung untuk bisa mengalir.",kreator:"Kamu bukan tidak konsisten. Kamu hanya bergerak mengikuti ritme yang tidak semua orang pahami.",lainnya:"Kamu bukan tidak ambisius. Kamu hanya mendefinisikan sukses dengan cara yang berbeda dari kebanyakan orang."},
+    welcome_quote:"Kamu bukan tidak punya pendirian.\nKamu hanya sangat peka terhadap hal-hal\nyang orang lain sering abaikan.",
+    keywords:["Intuitif","Empatik","Adaptif","Reflektif"],
+    id_summary:"Kamu merasakan sebelum menganalisis. Kepekaan terhadap suasana dan emosi orang lain adalah kekuatanmu yang natural — sesuatu yang orang lain latih bertahun-tahun tapi sudah ada dalam dirimu.",
+    confusion_bukan:"malas atau tidak ambisius.",
+    confusion_tetapi:["Tekanan yang terlalu besar kemungkinan justru bisa membekukan produktivitasmu","Kamu cenderung butuh suasana yang nyaman sebelum bisa benar-benar fokus","Terlalu banyak hal sekaligus bisa membuatmu berhenti sebelum ada yang selesai"],
+    confusion_trigger:["Suasana yang penuh konflik atau tekanan berlebihan","Dipaksa mengikuti struktur yang kaku dan tidak fleksibel","Terlalu banyak hal yang harus diselesaikan sekaligus"],
+    dark_mirror:"Kadang kamu terlihat tenang dan mengalir — tapi isi kepalamu jauh lebih ramai dari yang kamu tunjukkan. Kamu hanya memilih untuk tidak memperlihatkannya.",
+    kekuatan:["Empati dan kepekaan terhadap perasaan orang lain yang cenderung sangat dalam","Kemampuan beradaptasi dan mengalir di berbagai situasi dengan natural","Membawa ketenangan dan harmoni dalam lingkungan yang sedang tegang","Intuisi tajam yang menangkap hal-hal penting tanpa data yang lengkap"],
+    hambatan:["Cenderung sulit menyelesaikan apa yang sudah dimulai","Terlalu sering menghindari konflik hingga kebutuhanmu sendiri terabaikan","Berpindah-pindah arah mengikuti apa yang terasa nyaman saat itu"],
+    hambatan_note:"Terutama saat tidak ada yang memandumu untuk tetap pada satu arah yang sudah dipilih.",
+    growth_pills:["Konseling","Kesehatan holistik","Pendidikan","Seni","Pengabdian"],
+    growth_desc:"Kamu cenderung berkembang paling cepat di lingkungan yang suportif, tidak menghakimi, dan memberimu ruang untuk berkontribusi dengan caramu sendiri.",
+    belajar_tags:["Suasana nyaman","Musik latar","Bimbingan dekat","Tanpa tekanan"],
+    belajar_desc:"Kamu cenderung lebih cepat memahami sesuatu saat suasana belajarnya terasa aman dan tidak menghakimi. Belajar dengan musik latar yang nyaman kemungkinan sangat membantu.",
+    goldar_bonus:{O:"Dorongan ekstra untuk lebih berani tampil dan berekspresi.",A:"Struktur dan sistem yang cenderung membantumu lebih terarah.",B:"Kreativitas dan visi yang cenderung memberi arah pada aliranmu.",AB:"Ketekunan yang cenderung membantu menuntaskan apa yang sudah dimulai."}
+  }
+];
+
+// ─────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────
+let curQ=0, ans=new Array(QS.length).fill(null), user={}, resultData=null, curRPage=1;
+const TOTAL_RPAGES=7;
+
+// ─────────────────────────────────────────
+// UTILS
+// ─────────────────────────────────────────
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function setPbar(p){document.getElementById('pbarFill').style.width=p+'%';}
+function genKode(tipeKode,secondKode){
+  const d=new Date();
+  const ds=String(d.getDate()).padStart(2,'0')+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(-2);
+  const r=Math.random().toString(36).slice(2,4).toUpperCase();
+  return`MH-${tipeKode}-${secondKode}-${ds}-${r}`;
+}
+function mkLi(t){return`<li>${t}</li>`;}
+function renderPageIndicator(pageNum){
+  for(let i=1;i<=TOTAL_RPAGES;i++){
+    const el=document.getElementById(`piDots${i}`);
+    if(!el)continue;
+    el.innerHTML='';
+    for(let j=1;j<=TOTAL_RPAGES;j++){
+      const dot=document.createElement('div');
+      dot.className='page-ind-dot'+(j===i?' active':j<i?' done':'');
+      el.appendChild(dot);
+    }
+  }
+}
+
+// ─────────────────────────────────────────
+// QUIZ
+// ─────────────────────────────────────────
+function mulaiQuiz(){
+  const nama=document.getElementById('fNama').value.trim();
+  if(!nama){document.getElementById('fNama').focus();return;}
+  user={
+    nama,
+    profesi:document.getElementById('fProfesi').value||'lainnya',
+    tgl:document.getElementById('fTgl').value,
+    goldar:document.getElementById('fGoldar').value
+  };
+  curQ=0;ans=new Array(QS.length).fill(null);
+  showScreen('sQuiz');renderQ();
+}
+
+function renderQ(){
+  const q=QS[curQ];
+  setPbar((curQ/QS.length)*100);
+  document.getElementById('qNum').textContent=String(curQ+1).padStart(2,'0');
+  document.getElementById('qText').textContent=q.t;
+  const h=document.getElementById('qHint');
+  h.textContent=q.h||'';
+  h.style.display=q.h?'block':'none';
+  const d=document.getElementById('qDots');d.innerHTML='';
+  QS.forEach((_,i)=>{
+    const el=document.createElement('div');
+    el.className='q-dot'+(i<curQ?' done':i===curQ?' current':'');
+    d.appendChild(el);
+  });
+  const L=['A','B','C','D','E'];
+  const c=document.getElementById('qOpts');c.innerHTML='';
+  q.o.forEach((o,i)=>{
+    const div=document.createElement('div');
+    div.className='opt'+(ans[curQ]===i?' sel':'');
+    div.innerHTML=`<div class="opt-letter">${L[i]}</div><div class="opt-text">${o.t}</div>`;
+    div.onclick=()=>selectOpt(i);
+    c.appendChild(div);
+  });
+  document.getElementById('btnPrev').disabled=curQ===0;
+  const bn=document.getElementById('btnNext');
+  bn.disabled=ans[curQ]===null;
+  bn.textContent=curQ===QS.length-1?'Lihat Hasilku ✨':'Lanjut →';
+}
+
+function selectOpt(i){
+  ans[curQ]=i;
+  document.querySelectorAll('.opt').forEach((el,j)=>el.classList.toggle('sel',j===i));
+  document.getElementById('btnNext').disabled=false;
+}
+function nextQ(){if(ans[curQ]===null)return;if(curQ<QS.length-1){curQ++;renderQ();}else{showLoading();}}
+function prevQ(){if(curQ>0){curQ--;renderQ();}}
+
+// ─────────────────────────────────────────
+// LOADING
+// ─────────────────────────────────────────
+function showLoading(){
+  showScreen('sLoading');setPbar(100);
+  const icons=['🌱','🌿','✨','🧠','💡'];
+  let iIdx=0;
+  const iconEl=document.getElementById('loadIcon');
+  const iconInterval=setInterval(()=>{iIdx=(iIdx+1)%icons.length;iconEl.textContent=icons[iIdx];},600);
+  const steps=['ls0','ls1','ls2','ls3','ls4'];
+  const durations=[400,700,600,700,600];
+  let total=0;
+  steps.forEach((id,i)=>{
+    total+=durations[i];
+    setTimeout(()=>{
+      if(i>0)document.getElementById(steps[i-1]).className='l-step done';
+      document.getElementById(id).className='l-step active';
+      document.getElementById('lTrack').style.width=((i+1)/steps.length*100)+'%';
+    },total-durations[i]);
+  });
+  setTimeout(()=>{
+    clearInterval(iconInterval);
+    document.getElementById(steps[steps.length-1]).className='l-step done';
+    buildResult();
+  },total+500);
+}
+
+// ─────────────────────────────────────────
+// SCORING & BUILD
+// ─────────────────────────────────────────
+function buildResult(){
+  const scores=[0,0,0,0,0];
+  QS.forEach((q,qi)=>{if(ans[qi]!==null)q.o[ans[qi]].s.forEach((s,ti)=>scores[ti]+=s);});
+  const total=scores.reduce((a,b)=>a+b,0);
+  const maxS=Math.max(...scores);
+  const tIdx=scores.indexOf(maxS);
+  const sorted=scores.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
+  const secondIdx=sorted[1].i;
+  resultData={tIdx,secondIdx,scores,total,user};
+  renderAllPages();
+  curRPage=1;
+  showRPage(1);
+  showScreen('sHasil');
+}
+
+// ─────────────────────────────────────────
+// RENDER ALL RESULT PAGES
+// ─────────────────────────────────────────
+function renderAllPages(){
+  const {tIdx,secondIdx,scores,total,user}=resultData;
+  const T=TIPE[tIdx],S=TIPE[secondIdx];
+  const p=user.profesi||'lainnya';
+  const nama=user.nama||'Kamu';
+  const kode=genKode(T.kode,S.kode);
+  resultData.kode=kode;
+
+  // Page indicators
+  renderPageIndicator();
+
+  // ── PAGE 1: WELCOME ──
+  document.getElementById('wEmoji').textContent=T.emoji;
+  document.getElementById('wName').textContent=nama+',';
+  document.getElementById('wTipe').textContent=T.nama;
+  document.getElementById('wTipe').style.color=T.color;
+  const wq=document.getElementById('wQuote');
+  wq.textContent=T.welcome_quote.replace(/\n/g,' ');
+  wq.style.borderColor=T.color;
+  document.getElementById('wKode').textContent=kode;
+
+  // Share card
+  document.getElementById('scEmoji').textContent=T.emoji;
+  document.getElementById('scTipeName').textContent=T.nama;
+  document.getElementById('scTipeName').style.color=T.color;
+  document.getElementById('scTipeLabel').style.color=T.color;
+  document.getElementById('scQuoteShare').textContent=T.welcome_quote.replace(/\n/g,' ');
+  document.getElementById('scKodeSmall').textContent=kode;
+
+  // ── PAGE 2: IDENTITY ──
+  document.getElementById('idSubtitle').textContent=`Karakter dominanmu adalah ${T.nama} — dengan nuansa ${S.nama}.`;
+  const ic=document.getElementById('identityCard');
+  ic.style.background=T.bg;
+  ic.style.border=`1px solid ${T.border}`;
+  document.getElementById('idTipe').textContent=`${T.emoji} ${T.nama}`;
+  document.getElementById('idTipe').style.color=T.color;
+  document.getElementById('idSummary').textContent=T.id_summary;
+  document.getElementById('idKeywords').innerHTML=T.keywords.map(k=>`<span class="kword">${k}</span>`).join('');
+
+  // Score bars
+  const tNama=['🔥 Bara','🌿 Tumbuh','⚙️ Baja','🏔️ Bumi','💧 Arus'];
+  const tColor=['var(--bara)','var(--tumbuh)','var(--baja)','var(--bumi)','var(--arus)'];
+  const sortedS=scores.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
+  document.getElementById('scoreBars').innerHTML=sortedS.map(({s,i})=>{
+    const pct=total>0?Math.round((s/total)*100):0;
+    return`<div class="sc-row">
+      <div class="sc-name" style="color:${tColor[i]}">${tNama[i]}</div>
+      <div class="sc-track"><div class="sc-fill" style="width:0%;background:${tColor[i]}" data-pct="${pct}"></div></div>
+      <div class="sc-pct" style="color:${tColor[i]}">${pct}%</div>
+    </div>`;
+  }).join('');
+
+  // ── PAGE 3: CONFUSION ──
+  const ch=document.getElementById('confusionHero');
+  ch.style.background=`linear-gradient(135deg,${T.bg},rgba(0,0,0,0))`;
+  ch.style.border=`1px solid ${T.border}`;
+  document.getElementById('chEyebrow').style.color=T.color;
+  document.getElementById('chNot').innerHTML=`Kamu bukan<br><em style="color:${T.color}">${T.confusion_bukan}</em>`;
+  document.getElementById('chList').innerHTML=T.confusion_tetapi.map(s=>mkLi(s)).join('');
+  document.getElementById('triggerList').innerHTML=T.confusion_trigger.map(s=>mkLi(s)).join('');
+  const dm=document.getElementById('darkMirrorBox');
+  dm.style.background=`${T.bg}`;
+  dm.style.border=`1px solid ${T.border}`;
+  document.getElementById('dmLabel').style.color=T.color;
+  document.getElementById('dmText').textContent=T.dark_mirror;
+
+  // ── PAGE 4: STRENGTH ──
+  const icons=['💡','✦','🔍','⚡','🌐'];
+  document.getElementById('strengthGrid').innerHTML=T.kekuatan.map((k,i)=>`
+    <div class="strength-item">
+      <div class="strength-icon" style="background:${T.bg};border:1px solid ${T.border};color:${T.color}">${icons[i%icons.length]}</div>
+      <div class="strength-text">${k}</div>
+    </div>`).join('');
+  document.getElementById('blindspotList').innerHTML=T.hambatan.map(s=>mkLi(s)).join('');
+  document.getElementById('blindspotNote').textContent=T.hambatan_note;
+
+  // ── PAGE 5: GROWTH ──
+  const gh=document.getElementById('growthHero');
+  gh.style.background=`linear-gradient(135deg,${T.bg},rgba(0,0,0,0))`;
+  gh.style.border=`1px solid ${T.border}`;
+  document.getElementById('ghLabel').style.color=T.color;
+  document.getElementById('growthPills').innerHTML=T.growth_pills.map(p=>`<span class="gpill">${p}</span>`).join('');
+  document.getElementById('growthDesc').textContent=T.growth_desc;
+  document.getElementById('belajarTags').innerHTML=T.belajar_tags.map(t=>`<span class="btag">${t}</span>`).join('');
+  document.getElementById('belajarDesc').textContent=T.belajar_desc;
+
+  const gd=user.goldar;
+  const bonusEl=document.getElementById('bonusGoldar');
+  if(gd&&gd!=='?'&&T.goldar_bonus[gd]){
+    bonusEl.innerHTML=`<div class="bonus-goldar" style="background:${T.bg};border-color:${T.border}">
+      <div style="font-size:10px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:${T.color};margin-bottom:7px;">+ Nuansa Golongan Darah ${gd}</div>
+      <div style="font-size:13.5px;color:var(--text);line-height:1.65;">${T.goldar_bonus[gd]}</div>
+    </div>`;
+  } else {bonusEl.innerHTML='';}
+}
+
+// ─────────────────────────────────────────
+// RESULT PAGE NAVIGATION
+// ─────────────────────────────────────────
+function showRPage(n){
+  document.querySelectorAll('.rpage').forEach(p=>p.classList.remove('active'));
+  document.getElementById(`rp${n}`).classList.add('active');
+  curRPage=n;
+  setPbar(90+(n/TOTAL_RPAGES)*10);
+  window.scrollTo({top:0,behavior:'smooth'});
+
+  // Animate score bars when page 2 shown
+  if(n===2){
+    setTimeout(()=>{
+      document.querySelectorAll('.sc-fill').forEach(el=>{
+        el.style.width=el.dataset.pct+'%';
+      });
+    },100);
+  }
+}
+function nextRPage(){if(curRPage<TOTAL_RPAGES)showRPage(curRPage+1);}
+function prevRPage(){if(curRPage>1)showRPage(curRPage-1);}
+
+// ─────────────────────────────────────────
+// SHARE CARD
+// ─────────────────────────────────────────
+function openShare(){document.getElementById('shareOverlay').classList.add('active');}
+function closeShare(){document.getElementById('shareOverlay').classList.remove('active');}
+
+function copyShareText(){
+  const T=TIPE[resultData.tIdx];
+  const kode=resultData.kode||'';
+  const text=`🌿 MindHack Clarity Check™
+
+Hasil decode saya: *${T.nama} ${T.emoji}*
+
+"${T.welcome_quote.replace(/\n/g,' ')}"
+
+Kode: ${kode}
+
+Coba decode dirimu juga di:
+lynk.id/mindhacklearning`;
+  navigator.clipboard.writeText(text).then(()=>{
+    const btn=document.querySelector('.btn-copy-share');
+    btn.textContent='✓ Tersalin!';
+    setTimeout(()=>btn.textContent='📋 Copy teks untuk di-share',2000);
+  }).catch(()=>{alert('Gagal copy. Screenshot halaman ini dan share manual ya!');});
+}
+
+// ─────────────────────────────────────────
+// MINTA BLUEPRINT — HELPER
+// ─────────────────────────────────────────
+function buildWAData(){
+  const T=TIPE[resultData.tIdx];
+  const S=TIPE[resultData.secondIdx];
+  const {scores,total,user}=resultData;
+  const kode=resultData.kode||'';
+  const tNama=['Bara','Tumbuh','Baja','Bumi','Arus'];
+  const tEm=['🔥','🌿','⚙️','🏔️','💧'];
+  const sorted=scores.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
+  const scoreStr=sorted.map(({s,i})=>`${tEm[i]} ${tNama[i]}: ${total>0?Math.round((s/total)*100):0}%`).join(', ');
+  const L=['A','B','C','D','E'];
+  const jawabanStr=QS.map((q,qi)=>{
+    const aIdx=ans[qi];
+    const aLetter=aIdx!==null?L[aIdx]:'?';
+    const aText=aIdx!==null?q.o[aIdx].t:'(tidak dijawab)';
+    return`Q${String(qi+1).padStart(2,'0')}: ${q.t}\n→ ${aLetter}. ${aText}`;
+  }).join('\n\n');
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  return{T,S,user,kode,scoreStr,jawabanStr,tgl};
+}
+
+function mintaBlueprint99(){
+  const{T,S,user,kode,scoreStr,jawabanStr,tgl}=buildWAData();
+  const msg=`✦ *PERMINTAAN CLARITY BLUEPRINT™*
+Paket: *Rp99.000 — Insight + Action*
+MindHack Learning — ${tgl}
+
+━━━━━━━━━━━━━━━
+*IDENTITAS*
+Nama: ${user.nama||'-'}
+Profesi: ${user.profesi||'-'}
+Kode Hasil: ${kode}
+Tanggal Lahir: ${user.tgl||'-'}
+Golongan Darah: ${user.goldar||'-'}
+
+━━━━━━━━━━━━━━━
+*HASIL DECODE*
+Karakter Dominan: *${T.nama} ${T.emoji}*
+Nuansa Sekunder: ${S.nama} ${S.emoji}
+Distribusi: ${scoreStr}
+
+━━━━━━━━━━━━━━━
+*YANG SAYA INGIN DAPAT*
+✓ Identity Decode
+✓ Confusion Decode
+✓ Pattern Decode
+✓ Blindspot Analysis
+✓ Clarity Recommendation
+✓ Focus Plan 7 Hari
+✓ Reflection Guide 7 Hari
+
+━━━━━━━━━━━━━━━
+*15 JAWABAN QUIZ*
+
+${jawabanStr}
+
+━━━━━━━━━━━━━━━
+_Saya ingin mendapatkan Clarity Blueprint™ saya (Rp99.000). Terima kasih!_ ✦`;
+  window.open(`https://wa.me/62895415109805?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+function mintaBlueprint199(){
+  const{T,S,user,kode,scoreStr,jawabanStr,tgl}=buildWAData();
+  const msg=`✦ *PERMINTAAN CLARITY BLUEPRINT PLUS™*
+Paket: *Rp199.000 — Insight + Action + Pendampingan*
+MindHack Learning — ${tgl}
+
+━━━━━━━━━━━━━━━
+*IDENTITAS*
+Nama: ${user.nama||'-'}
+Profesi: ${user.profesi||'-'}
+Kode Hasil: ${kode}
+Tanggal Lahir: ${user.tgl||'-'}
+Golongan Darah: ${user.goldar||'-'}
+
+━━━━━━━━━━━━━━━
+*HASIL DECODE*
+Karakter Dominan: *${T.nama} ${T.emoji}*
+Nuansa Sekunder: ${S.nama} ${S.emoji}
+Distribusi: ${scoreStr}
+
+━━━━━━━━━━━━━━━
+*YANG SAYA INGIN DAPAT*
+✓ Semua isi Blueprint™ (7 item)
+✓ Reflection Checkpoint Hari ke-7
+✓ Personal Clarity Review
+✓ Next Step Recommendation
+✓ Priority Adjustment
+✓ Focus Plan 30 Hari
+✓ Reflection Guide 30 Hari
+
+━━━━━━━━━━━━━━━
+*15 JAWABAN QUIZ*
+
+${jawabanStr}
+
+━━━━━━━━━━━━━━━
+_Saya ingin mendapatkan Clarity Blueprint Plus™ saya (Rp199.000). Terima kasih!_ ✦`;
+  window.open(`https://wa.me/62895415109805?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+// ─────────────────────────────────────────
+// SIMPAN PDF
+// ─────────────────────────────────────────
+function simpanPDF(){
+  const T=TIPE[resultData.tIdx];
+  const S=TIPE[resultData.secondIdx];
+  const {scores,total,user}=resultData;
+  const kode=resultData.kode||'';
+  const tNama=['Bara','Tumbuh','Baja','Bumi','Arus'];
+  const tEm=['🔥','🌿','⚙️','🏔️','💧'];
+  const tCol=['#FB923C','#4ADE80','#94A3B8','#F59E0B','#38BDF8'];
+  const sorted=scores.map((s,i)=>({s,i})).sort((a,b)=>b.s-a.s);
+  const tgl=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+  const L=['A','B','C','D','E'];
+
+  const w=window.open('','_blank','width=540,height=760');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+  <title>MindHack Clarity Check™ — ${user.nama}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'DM Sans',sans-serif;background:#04070E;color:#EEF2FF;padding:40px 36px;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .brand{font-size:10px;text-transform:uppercase;letter-spacing:3px;color:#4ADE80;margin-bottom:24px;display:block;}
+  .cover{text-align:center;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.07);}
+  .c-emoji{font-size:52px;display:block;margin-bottom:12px;}
+  .c-label{font-size:10px;text-transform:uppercase;letter-spacing:2.5px;color:#7A90B8;margin-bottom:6px;}
+  .c-name{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:700;margin-bottom:10px;}
+  .c-quote{font-family:'Cormorant Garamond',serif;font-size:14px;font-style:italic;color:#7A90B8;line-height:1.7;max-width:340px;margin:0 auto 16px;}
+  .c-kode{font-family:monospace;font-size:11px;color:#4ADE80;background:rgba(74,222,128,0.07);border:1px solid rgba(74,222,128,0.2);border-radius:6px;padding:5px 14px;display:inline-block;}
+  .c-meta{font-size:12px;color:#3D4F6A;margin-top:8px;}
+  .sec{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:12px;padding:16px 18px;margin-bottom:12px;}
+  .sec-t{font-size:9.5px;text-transform:uppercase;letter-spacing:1.8px;font-weight:700;color:#7A90B8;margin-bottom:10px;}
+  .sec-body p{font-size:13px;color:#B8C8E0;line-height:1.7;margin-bottom:7px;}
+  .sec-body p:last-child{margin-bottom:0;}
+  .sec-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+  .sec-body ul li{font-size:12.5px;color:#B8C8E0;padding-left:14px;position:relative;line-height:1.55;}
+  .sec-body ul li::before{content:'·';position:absolute;left:0;color:#4ADE80;font-weight:900;}
+  .sc-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+  .sc-label{width:88px;font-size:11.5px;font-weight:600;}
+  .sc-bar{flex:1;height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+  .sc-fill{height:100%;border-radius:3px;}
+  .sc-pct{width:30px;font-size:11.5px;font-weight:700;text-align:right;}
+  .dark-box{background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.15);border-radius:12px;padding:16px 18px;margin-bottom:12px;}
+  .dark-box p{font-family:'Cormorant Garamond',serif;font-size:15px;font-style:italic;color:#EEF2FF;line-height:1.7;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .pill{background:rgba(201,168,76,0.08);border:1px solid rgba(201,168,76,0.25);border-radius:20px;padding:4px 11px;font-size:11px;color:#C9A84C;}
+  .btag{background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);border-radius:20px;padding:4px 11px;font-size:11px;color:#4ADE80;}
+  .q-item{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:12px 14px;margin-bottom:8px;}
+  .q-num-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:#4ADE80;font-weight:700;margin-bottom:5px;}
+  .q-text-pdf{font-size:12.5px;color:#EEF2FF;font-weight:600;margin-bottom:7px;line-height:1.5;}
+  .q-ans{font-size:12px;color:#B8C8E0;padding:7px 11px;background:rgba(74,222,128,0.06);border-radius:7px;border-left:2px solid #4ADE80;line-height:1.55;}
+  .q-ans span{font-weight:700;color:#4ADE80;margin-right:5px;}
+  .pg-break{page-break-before:always;}
+  .footer{text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.05);font-size:10.5px;color:#2E3F5C;line-height:1.7;}
+  @media print{body{background:#04070E!important;}}
+  </style>
+  <script>window.onload=()=>setTimeout(()=>window.print(),700);<\/script>
+  </head><body>
+
+  <span class="brand">MindHack Clarity Check™ — Hasil Decode</span>
+
+  <div class="cover">
+    <span class="c-emoji">${T.emoji}</span>
+    <div class="c-label">Karakter Dominan</div>
+    <div class="c-name" style="color:${tCol[resultData.tIdx]}">${T.nama}</div>
+    <div class="c-quote">${T.welcome_quote.replace(/\n/g,' ')}</div>
+    <div class="c-kode">${kode}</div>
+    <div class="c-meta">Untuk: <strong>${user.nama}</strong> &nbsp;·&nbsp; ${tgl}</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Distribusi 5 Energi</div>
+    <div class="sec-body">
+    ${sorted.map(({s,i})=>{const pct=total>0?Math.round((s/total)*100):0;return`<div class="sc-row"><div class="sc-label" style="color:${tCol[i]}">${tEm[i]} ${tNama[i]}</div><div class="sc-bar"><div class="sc-fill" style="width:${pct}%;background:${tCol[i]}"></div></div><div class="sc-pct" style="color:${tCol[i]}">${pct}%</div></div>`;}).join('')}
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Identity Snapshot</div>
+    <div class="sec-body"><p>${T.id_summary}</p></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Confusion Snapshot — Kamu bukan ${T.confusion_bukan}</div>
+    <div class="sec-body"><ul>${T.confusion_tetapi.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  </div>
+
+  <div class="dark-box"><p>${T.dark_mirror}</p></div>
+
+  <div class="sec">
+    <div class="sec-t">Core Strength</div>
+    <div class="sec-body"><ul>${T.kekuatan.map(s=>`<li>${s}</li>`).join('')}</ul></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Yang Perlu Kamu Tahu (Blindspot)</div>
+    <div class="sec-body"><ul>${T.hambatan.map(s=>`<li>${s}</li>`).join('')}</ul>
+    <p style="font-size:11.5px;color:#3D4F6A;font-style:italic;margin-top:8px;">${T.hambatan_note}</p></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Growth Direction</div>
+    <div class="sec-body">
+      <p>${T.growth_desc}</p>
+      <div class="pill-row">${T.growth_pills.map(p=>`<span class="pill">${p}</span>`).join('')}</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Cara Belajar yang Cocok</div>
+    <div class="sec-body">
+      <p>${T.belajar_desc}</p>
+      <div class="pill-row">${T.belajar_tags.map(t=>`<span class="btag">${t}</span>`).join('')}</div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-t">Reflection Trigger</div>
+    <div class="sec-body">
+      <p>01. Hal apa yang sudah lama kamu tahu harus kamu lakukan, tapi masih terus kamu tunda?</p>
+      <p>02. Kalau satu hal dari hidupmu tidak berubah selama 1 tahun ke depan, apa yang paling kamu sesali?</p>
+      <p>03. Siapa versi dirimu yang ingin kamu jadikan kenyataan — dan apa yang selama ini menghalanginya?</p>
+    </div>
+  </div>
+
+  <div class="pg-break"></div>
+
+  <span class="brand" style="margin-top:20px;display:block">MindHack Clarity Check™ — Arsip Jawaban Quiz</span>
+
+  ${QS.map((q,qi)=>{
+    const aIdx=ans[qi];
+    const aLetter=aIdx!==null?L[aIdx]:'?';
+    const aText=aIdx!==null?q.o[aIdx].t:'(tidak dijawab)';
+    return`<div class="q-item">
+      <div class="q-num-label">Pertanyaan ${String(qi+1).padStart(2,'0')}</div>
+      <div class="q-text-pdf">${q.t}</div>
+      <div class="q-ans"><span>${aLetter}.</span>${aText}</div>
+    </div>`;
+  }).join('')}
+
+  <div class="footer">
+    MindHack Clarity Check™ adalah alat refleksi berbasis pola jawaban — bukan diagnosis psikologis.<br>
+    Gunakan sebagai cermin, bukan label permanen.<br><br>
+    Kode: ${kode} &nbsp;·&nbsp; lynk.id/mindhacklearning &nbsp;·&nbsp; © 2026 MindHack Learning<br><br>
+    <em>IDE B2B WHITE LABEL: Kreator lain dapat melisensikan sistem Decode ini sebagai produk frontend mereka dengan branding custom. Domain & database tetap milik MindHack Learning. Hubungi: 0895415109805</em>
+  </div>
+  </body></html>`);
+  w.document.close();
+}
+
+// ─────────────────────────────────────────
+// RESTART
+// ─────────────────────────────────────────
+function restart(){
+  curQ=0;ans=new Array(QS.length).fill(null);user={};resultData=null;
+  ['fNama','fTgl','fGoldar','fProfesi'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  setPbar(0);showScreen('sIntro');
+}
+</script>
+
+<!--
+═══════════════════════════════════════════════
+IDE B2B — WHITE LABEL DECODE (MindHack IDE)
+═══════════════════════════════════════════════
+Konsep: Kreator/personal brand lain dapat melisensikan
+sistem MindHack Decode sebagai produk frontend mereka.
+
+Cara kerja:
+- Tampilan custom: logo & nama brand kreator
+- Domain & database tetap milik Aditya
+- Formula & AI tetap rahasia
+- Harga ke kreator: Rp44.000/user
+- Kreator bebas jual (ada batas harga maksimal)
+
+Syarat eksekusi:
+Web dari teman (Supabase) selesai dulu →
+pelajari sistem → buat versi B2B sendiri
+tanpa ketergantungan eksternal.
+
+WA: 0895415109805
+═══════════════════════════════════════════════
+-->
+</body>
+</html>
